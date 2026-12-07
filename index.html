@@ -935,7 +935,7 @@
         b.type = 'button';
         b.className = 'px-3 py-2.5 rounded-2xl border-2 text-left transition ' + (i === st.u ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white border-purple-600 shadow-sm' : 'bg-slate-50 hover:bg-purple-50 border-slate-200 text-slate-800');
         b.innerHTML = '<div class="text-[11px] font-extrabold opacity-90">' + (storiesDone === 3 ? '⭐⭐⭐ Done' : 'Level ' + (i + 1) + ' (' + storiesDone + '/3)') + '</div><div class="text-xs sm:text-sm font-black truncate">' + item.lbl + '</div>';
-        b.onclick = function() { st.u = i; st.sIdx = 0; st.w = 0; setupGames(); render(); };
+        b.onclick = function() { st.u = i; st.sIdx = 0; st.w = 0; resetRecordingUI(); setupGames(); render(); };
         tabs.appendChild(b);
       });
 
@@ -988,7 +988,7 @@
             : 'bg-emerald-50/60 hover:bg-emerald-100 border-emerald-200 text-emerald-950');
         b.innerHTML = '<span class="text-xs sm:text-sm font-black truncate">' + sItem.title + '</span>' +
                       '<span class="ml-2 text-sm">' + (isRead ? '⭐' : '📖') + '</span>';
-        b.onclick = function() { st.sIdx = idx; render(); };
+        b.onclick = function() { st.sIdx = idx; resetRecordingUI(); render(); };
         sTabs.appendChild(b);
       });
 
