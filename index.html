@@ -219,12 +219,12 @@
   </div>
 
   <script>
-    // True short vowels without trailing 'h' spelling artifacts
+    // True short vowels and crisp hard consonant stops
     var SOUNDS = {
       a:'ah', e:'eh', i:'i-', o:'aw', u:'uh',
       a_e:'ay', ai:'ay', ay:'ay', ee:'ee', ea:'ee', i_e:'eye', o_e:'oh', oa:'oh', u_e:'oo',
       ar:'are', or:'or', er:'er',
-      b:'buh', c:'kuh', k:'kuh', ck:'kuh', d:'duh', f:'fuh', g:'guh', h:'huh', j:'juh',
+      b:'buh', c:'kuh', k:'kuh', ck:'kuh', d:'duh', f:'fuh', g:'go', h:'huh', j:'juh',
       l:'luh', m:'muh', n:'nuh', p:'puh', r:'ruh', s:'suh', t:'tuh', v:'vuh', w:'wuh', y:'yuh', z:'zuh',
       sh:'shuh', ch:'chuh', th:'thuh', wh:'wuh', ng:'ung',
       st:'stuh', sl:'sluh', fr:'fruh', cl:'cluh', bl:'bluh', tr:'truh', gr:'gruh'
@@ -265,7 +265,8 @@
       }
       var key = String(g).toLowerCase();
       var pitch = (key === 'a') ? 1.18 : 1.0;
-      speakNow(SOUNDS[key] || g, 1.08, pitch);
+      var rate = (key === 'g') ? 1.25 : 1.08;
+      speakNow(SOUNDS[key] || g, rate, pitch);
     }
 
     // Collectible Stickers unlocked as Sofia earns stars
