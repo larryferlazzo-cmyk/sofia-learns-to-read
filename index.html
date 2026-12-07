@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofia Learns To Read</title>
+  <!-- Load Tailwind CSS for responsive layout and visual polish -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load kid-friendly rounded Nunito typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Warm, calm reading background matching the original phonics suite */
+    body {
+      background: #FAF8F5;
+      color: #1E293B;
+      font-family: 'Nunito', system-ui, sans-serif;
+    }
+    /* Tactile letter & game tiles */
+    .tile {
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .tile:hover {
+      transform: translateY(-2px);
+    }
+    .tile:active, .tile.speaking {
+      transform: scale(1.08);
+      background-color: #CCFBF1;
+      border-color: #0D9488;
+      box-shadow: 0 8px 20px -4px rgba(13, 148, 136, 0.25);
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.8); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in {
+      animation: popBounce 0.35s ease-out forwards;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFF; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+  <!-- Toast Feedback Banner -->
+  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-6 py-3.5 rounded-3xl shadow-2xl text-base font-extrabold text-center max-w-md"></div>
+
+  <!-- Confetti Burst Layer -->
+  <div id="confettiLayer" class="no-print pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
+
+  <!-- Clean Kids-Only Sticky Header -->
+  <header class="no-print sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-b-2 border-purple-100">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-teal-500 text-white flex items-center justify-center text-2xl shadow-sm">🦄</div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Sofia Learns To Read</h1>
+          <p class="text-xs sm:text-sm font-bold text-purple-700">Tap letters, play sound games &amp; read Sofia's stories!</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="btnStickers" type="button" class="bg-purple-100 hover:bg-purple-200 text-purple-900 border-2 border-purple-300 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black transition">
+          🌈 Stickers (<span id="stickerUnlockedCount">0</span>/8)
+        </button>
+        <button id="btnReport" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 px-4 py-2 rounded-2xl text-xs sm:text-sm font-black transition">
+          ⭐ <span id="starCount">0</span> • 🖨️ Report
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- 8-Level Reading Adventure Selector -->
+    <section class="no-print bg-white rounded-3xl p-4 sm:p-5 border-2 border-slate-200 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-purple-700">🌈 Sofia's Reading Adventure</span>
+        <span id="unitBadge" class="text-xs font-extrabold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">Level 1 of 8</span>
+      </div>
+      <div id="unitTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+    </section>
+
+    <!-- Step 1: Letter-Sound Lab -->
+    <section class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-teal-100 shadow-sm">
+      <div class="mb-4">
+        <span class="inline-block text-xs font-black uppercase text-teal-800 bg-teal-100 px-3 py-1 rounded-full mb-1.5">Step 1 • Letter Sounds</span>
+        <h2 id="unitTitle" class="text-xl sm:text-2xl font-black text-slate-900">Level 1: Short /a/ &amp; First Letters</h2>
+        <p id="unitFocusDesc" class="text-sm sm:text-base font-bold text-slate-600">Tap each letter to hear its pure sound!</p>
+      </div>
+      <div id="phonemeBoard" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Step 2: Tap-to-Blend Words -->
+    <section class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-indigo-100 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block text-xs font-black uppercase text-indigo-800 bg-indigo-100 px-3 py-1 rounded-full mb-1.5">Step 2 • Sound It Out</span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">Tap Each Letter, Then Say the Word</h3>
+        </div>
+        <div class="no-print flex gap-2">
+          <button id="btnSoundOut" type="button" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black shadow-sm">🐢 Sound Out</button>
+          <button id="btnBlendWord" type="button" class="px-4 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-black shadow-sm">🐇 Whole Word</button>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-indigo-50/70 to-purple-50/60 border-2 border-dashed border-indigo-200 rounded-3xl p-5 text-center mb-5">
+        <div id="activeWordEmoji" class="text-5xl mb-2">🐱</div>
+        <div id="activeWordTiles" class="flex flex-wrap justify-center gap-3 my-2"></div>
+        <p id="activeWordGloss" class="text-lg font-black text-indigo-950 mt-2">cat</p>
+      </div>
+
+      <div id="wordBankGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Step 3: Reinforcement Mini-Games -->
+    <section class="no-print bg-white rounded-3xl p-5 sm:p-7 border-2 border-pink-100 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block text-xs font-black uppercase text-pink-800 bg-pink-100 px-3 py-1 rounded-full mb-1.5">Step 3 • Play &amp; Win Stars</span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">Sofia's Phonics Games</h3>
+        </div>
+        <div class="inline-flex rounded-2xl bg-pink-50 p-1 border border-pink-200">
+          <button id="tabGameSound" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-pink-600 text-white">👂 Sound Detective</button>
+          <button id="tabGameMatch" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-pink-900">🎯 Picture Match</button>
+        </div>
+      </div>
+
+      <!-- Game 1: Sound Detective -->
+      <div id="gameSoundBox" class="bg-pink-50/60 border-2 border-pink-200 rounded-3xl p-5 text-center space-y-4">
+        <p class="text-base sm:text-lg font-black text-slate-800">Tap the speaker, then tap the letter that makes that sound!</p>
+        <button id="btnPlayMysterySound" type="button" class="mx-auto inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-base sm:text-lg font-black shadow-md active:scale-95 transition">
+          🔊 Hear Mystery Sound
+        </button>
+        <div id="soundGameChoices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2"></div>
+      </div>
+
+      <!-- Game 2: Picture Match -->
+      <div id="gameMatchBox" class="hidden bg-amber-50/60 border-2 border-amber-200 rounded-3xl p-5 text-center space-y-4">
+        <p class="text-base sm:text-lg font-black text-slate-800">Which word matches this picture?</p>
+        <div class="flex items-center justify-center gap-3">
+          <div id="matchGameEmoji" class="text-6xl bg-white w-24 h-24 rounded-3xl border-2 border-amber-200 flex items-center justify-center shadow-sm">🦄</div>
+          <button id="btnMatchHint" type="button" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-black shadow-sm">🔊 Sound Clue</button>
+        </div>
+        <div id="matchGameChoices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2"></div>
+      </div>
+    </section>
+
+    <!-- Step 4: Sofia's Decodable Story -->
+    <section class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-emerald-100 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div>
+          <span class="inline-block text-xs font-black uppercase text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-1.5">Step 4 • Sofia's Stories (3 per Level!)</span>
+          <h3 id="storyTitle" class="text-xl sm:text-2xl font-black text-slate-900">Sofia and Dora's Map</h3>
+        </div>
+        <div class="no-print flex gap-2">
+          <button id="btnReadSlow" type="button" class="px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-black">🐢 Read Slow (0.75x)</button>
+          <button id="btnReadNormal" type="button" class="px-4 py-2 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-black">🐇 Read Normal (1.0x)</button>
+        </div>
+      </div>
+
+      <!-- Story Switcher Tabs (Story 1, Story 2, Story 3) -->
+      <div id="storyTabs" class="no-print grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4"></div>
+
+      <div id="storySentences" class="space-y-3 my-4"></div>
+
+      <div class="no-print mt-5 pt-4 border-t-2 border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4">
+          <h4 class="text-base font-black text-teal-950 mb-1">🎙️ Read Aloud Star</h4>
+          <p class="text-xs sm:text-sm font-bold text-teal-800 mb-3">Read this story out loud with a grown-up, then tap below!</p>
+          <button id="btnCompleteStory" type="button" class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-black shadow-sm">⭐ I Read This Story!</button>
+        </div>
+        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+          <h4 class="text-base font-black text-indigo-950 mb-1">💡 Quick Check</h4>
+          <p id="compQuestion" class="text-sm font-extrabold text-slate-800 mb-2.5"></p>
+          <div id="compOptions" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+    // 8 Progressive Phonics Units with 3 decodable stories per level (24 stories total)
+    var UNITS = [
+      {
+        id: 's1', lbl: 'Short a',
+        title: 'Level 1: Short /a/ & First Letters',
+        desc: 'Tap each letter to hear its pure sound! Then blend Sofia\'s first words.',
+        ph: [
+          { g: 'a', h: 'apple (/a/)' },
+          { g: 'c', h: 'cat (/k/)' },
+          { g: 'p', h: 'pup (/p/)' },
+          { g: 't', h: 'top (/t/)' }
+        ],
+        words: [
+          { w: 'cat', p: ['c','a','t'], e: '🐱' },
+          { w: 'pat', p: ['p','a','t'], e: '🐾' },
+          { w: 'map', p: ['m','a','p'], e: '🗺️' },
+          { w: 'hat', p: ['h','a','t'], e: '👒' }
+        ],
+        stories: [
+          {
+            id: 's1_1',
+            title: '1. Sofia and Dora\'s Map',
+            lines: [
+              'Sofia has a tan cat.',
+              'Dora has a big map.',
+              'Sofia can pat the cat on the mat.'
+            ],
+            q: 'Who has a big map?',
+            opts: ['Dora', 'A frog'],
+            ans: 0
+          },
+          {
+            id: 's1_2',
+            title: '2. Chase in a Tan Hat',
+            lines: [
+              'Chase is a Paw Patrol pup.',
+              'Chase has a tan hat and a bag.',
+              'Sofia and Chase tap the map!'
+            ],
+            q: 'What is on Chase\'s head?',
+            opts: ['A tan hat', 'A blue cup'],
+            ans: 0
+          },
+          {
+            id: 's1_3',
+            title: '3. Bluey\'s Rainbow Mat',
+            lines: [
+              'Bluey sat on a rainbow mat.',
+              'A fat cat sat by Bluey.',
+              'Sofia can pat Bluey and the cat!'
+            ],
+            q: 'Where did Bluey sit?',
+            opts: ['On a rainbow mat', 'In a red van'],
+            ans: 0
+          }
+        ]
+      },
+      {
+        id: 's2', lbl: 'Short i',
+        title: 'Level 2: Short /i/ & Zipline Fun',
+        desc: 'Practice the short /i/ sound like in pig and zip!',
+        ph: [
+          { g: 'i', h: 'igloo (/i/)' },
+          { g: 'z', h: 'zip (/z/)' },
+          { g: 'b', h: 'bike (/b/)' },
+          { g: 'g', h: 'go (/g/)' }
+        ],
+        words: [
+          { w: 'zip', p: ['z','i','p'], e: '⚡' },
+          { w: 'pig', p: ['p','i','g'], e: '🐷' },
+          { w: 'big', p: ['b','i','g'], e: '🐘' },
+          { w: 'dig', p: ['d','i','g'], e: '🐕' }
+        ],
+        stories: [
+          {
+            id: 's2_1',
+            title: '1. Zip at the Park!',
+            lines: [
+              'Sofia is at the big park.',
+              'She can zip on the zipline!',
+              'A little pink pig sits by the hill.'
+            ],
+            q: 'What can Sofia do at the park?',
+            opts: ['Zip on the zipline', 'Swim in a pond'],
+            ans: 0
+          },
+          {
+            id: 's2_2',
+            title: '2. Rubble Can Dig!',
+            lines: [
+              'Rubble is a big Paw Patrol pup.',
+              'Rubble can dig in a big pit.',
+              'Sofia and Rubble win a gold pin!'
+            ],
+            q: 'What can Rubble do in the pit?',
+            opts: ['Dig', 'Nap'],
+            ans: 0
+          },
+          {
+            id: 's2_3',
+            title: '3. Bingo\'s Pink Wig',
+            lines: [
+              'Bingo has a silly pink wig.',
+              'Bingo and Bluey sit on a hill.',
+              'Sofia laughs at the big pink wig!'
+            ],
+            q: 'What color is Bingo\'s silly wig?',
+            opts: ['Pink', 'Green'],
+            ans: 0
+          }
+        ]
+      },
+      {
+        id: 's3', lbl: 'Short o',
+        title: 'Level 3: Short /o/ & Puppy Pals',
+        desc: 'Hear the round short /o/ sound in dog and hop.',
+        ph: [
+          { g: 'o', h: 'octopus (/o/)' },
+          { g: 'd', h: 'dog (/d/)' },
+          { g: 'h', h: 'hop (/h/)' },
+          { g: 'l', h: 'log (/l/)' }
+        ],
+        words: [
+          { w: 'dog', p: ['d','o','g'], e: '🐶' },
+          { w: 'hop', p: ['h','o','p'], e: '🐇' },
+          { w: 'log', p: ['l','o','g'], e: '🪵' },
+          { w: 'top', p: ['t','o','p'], e: '👑' }
+        ],
+        stories: [
+          {
+            id: 's3_1',
+            title: '1. Bluey Can Hop!',
+            lines: [
+              'Bluey is a fun blue dog.',
+              'Bluey can hop on a big log.',
+              'Sofia and Bluey hop to the top!'
+            ],
+            q: 'What can Bluey hop on?',
+            opts: ['A big log', 'A red bus'],
+            ans: 0
+          },
+          {
+            id: 's3_2',
+            title: '2. Boots the Monkey Hops',
+            lines: [
+              'Dora has a pal named Boots.',
+              'Boots can hop on a hot rock.',
+              'Sofia waves from the top of the hill!'
+            ],
+            q: 'What does Boots hop on?',
+            opts: ['A hot rock', 'A cold pond'],
+            ans: 0
+          },
+          {
+            id: 's3_3',
+            title: '3. The Fairy\'s Magic Pot',
+            lines: [
+              'A garden fairy has a gold pot.',
+              'A little green frog hops by the pot.',
+              'Pop! A rainbow comes out of the top!'
+            ],
+            q: 'What comes out of the fairy\'s pot?',
+            opts: ['A rainbow', 'A snow cloud'],
+            ans: 0
+          }
+        ]
+      },
+      {
+        id: 's4', lbl: 'Short e',
+        title: 'Level 4: Short /e/ & Princess Pets',
+        desc: 'Practice short /e/ like in pet, red, and jet.',
+        ph: [
+          { g: 'e', h: 'egg (/e/)' },
+          { g: 'r', h: 'red (/r/)' },
+          { g: 'j', h: 'jet (/j/)' },
+          { g: 'w', h: 'web (/w/)' }
+        ],
+        words: [
+          { w: 'pet', p: ['p','e','t'], e: '🦄' },
+          { w: 'red', p: ['r','e','d'], e: '❤️' },
+          { w: 'jet', p: ['j','e','t'], e: '✈️' },
+          { w: 'web', p: ['w','e','b'], e: '🕸️' }
+        ],
+        stories: [
+          {
+            id: 's4_1',
+            title: '1. The Princess and Her Pet',
+            lines: [
+              'Princess Sofia has a red gem.',
+              'Her pet unicorn has a magic bell.',
+              'Skye flies up in a fast pink jet!'
+            ],
+            q: 'Who flies in a fast pink jet?',
+            opts: ['Skye', 'A turtle'],
+            ans: 0
+          },
+          {
+            id: 's4_2',
+            title: '2. Ten Red Hens',
+            lines: [
+              'Sofia sees ten red hens at the farm.',
+              'The hens peck by a big red shed.',
+              'Bluey pets a soft little hen!'
+            ],
+            q: 'How many red hens does Sofia see?',
+            opts: ['Ten red hens', 'Two blue ducks'],
+            ans: 0
+          },
+          {
+            id: 's4_3',
+            title: '3. The Fairy\'s Velvet Bed',
+            lines: [
+              'A fairy sleeps in a red flower bed.',
+              'A tiny spider spun a silver web.',
+              'Princess Sofia rings a little bell!'
+            ],
+            q: 'Where does the fairy sleep?',
+            opts: ['In a red flower bed', 'On a big rock'],
+            ans: 0
+          }
+        ]
+      },
+      {
+        id: 's5', lbl: 'Short u',
+        title: 'Level 5: Short /u/ & Paw Patrol Pups',
+        desc: 'Master short /u/ like in pup, sun, and run.',
+        ph: [
+          { g: 'u', h: 'umbrella (/u/)' },
+          { g: 's', h: 'sun (/s/)' },
+          { g: 'n', h: 'net (/n/)' },
+          { g: 'm', h: 'mud (/m/)' }
+        ],
+        words: [
+          { w: 'pup', p: ['p','u','p'], e: '🐶' },
+          { w: 'sun', p: ['s','u','n'], e: '🌞' },
+          { w: 'run', p: ['r','u','n'], e: '🏃‍♀️' },
+          { w: 'bug', p: ['b','u','g'], e: '🐞' }
+        ],
+        stories: [
+          {
+            id: 's5_1',
+            title: '1. Pups in the Sun',
+            lines: [
+              'The yellow sun is up in the sky.',
+              'Marshall is a fast Paw Patrol pup.',
+              'Sofia and the pup run in the fun sun!'
+            ],
+            q: 'Who runs with Sofia in the sun?',
+            opts: ['Marshall the pup', 'A green frog'],
+            ans: 0
+          },
+          {
+            id: 's5_2',
+            title: '2. Zuma and the Mud Bug',
+            lines: [
+              'Zuma is a pup who loves to run.',
+              'A red ladybug sits in the mud.',
+              'Sofia gives Zuma a big warm hug!'
+            ],
+            q: 'What does Sofia give Zuma?',
+            opts: ['A big warm hug', 'A cold hat'],
+            ans: 0
+          },
+          {
+            id: 's5_3',
+            title: '3. Unicorn Cupcake Fun',
+            lines: [
+              'Princess Sofia has a pink cup.',
+              'A rainbow unicorn trots up for fun.',
+              'They sit in the sun and eat a bun!'
+            ],
+            q: 'Who trots up to see Princess Sofia?',
+            opts: ['A rainbow unicorn', 'A gray wolf'],
+            ans: 0
+          }
+        ]
+      },
+      {
+        id: 's6', lbl: 'sh & ch',
+        title: 'Level 6: Magic Digraphs (sh & ch)',
+        desc: 'Two letters team up to make one brand-new sound: /sh/ and /ch/!',
+        ph: [
+          { g: 'sh', h: 'wish (/sh/)' },
+          { g: 'ch', h: 'chick (/ch/)' },
+          { g: 'f', h: 'fairy (/f/)' },
+          { g: 'ck', h: 'duck (/k/)' }
+        ],
+        words: [
+          { w: 'wish', p: ['w','i','sh'], e: '✨' },
+          { w: 'ship', p: ['sh','i','p'], e: '⛵' },
+          { w: 'chick', p: ['ch','i','ck'], e: '🐥' },
+          { w: 'fish', p: ['f','i','sh'], e: '🐠' }
+        ],
+        stories: [
+          {
+            id: 's6_1',
+            title: '1. The Fairy\'s Magic Wish',
+            lines: [
+              'A tiny fairy sits on a shell.',
+              'Sofia makes a wish by the rainbow.',
+              'A little yellow chick says chirp, chirp!'
+            ],
+            q: 'Where does Sofia make a wish?',
+            opts: ['By the rainbow', 'In a cave'],
+            ans: 0
+          },
+          {
+            id: 's6_2',
+            title: '2. Dora\'s Pirate Ship',
+            lines: [
+              'Dora and Sofia spot a big ship.',
+              'A shiny rainbow fish swims past.',
+              'They chat and wave from the shore!'
+            ],
+            q: 'What swims past the big ship?',
+            opts: ['A shiny rainbow fish', 'A brown bear'],
+            ans: 0
+          },
+          {
+            id: 's6_3',
+            title: '3. Bluey\'s Shell Dish',
+            lines: [
+              'Bluey finds a pink shell at the beach.',
+              'She puts the shell in a shiny dish.',
+              'Sofia and Bluey splash in the waves!'
+            ],
+            q: 'What does Bluey find at the beach?',
+            opts: ['A pink shell', 'A red boot'],
+            ans: 0
+          }
+        ]
+      },
+      {
+        id: 's7', lbl: 'Blends',
+        title: 'Level 7: Consonant Blends (st, sl, fr, cl)',
+        desc: 'Slide two consonant sounds smoothly together!',
+        ph: [
+          { g: 'st', h: 'star (/st/)' },
+          { g: 'sl', h: 'slide (/sl/)' },
+          { g: 'fr', h: 'frog (/fr/)' },
+          { g: 'cl', h: 'clap (/cl/)' }
+        ],
+        words: [
+          { w: 'star', p: ['st','ar'], e: '⭐' },
+          { w: 'frog', p: ['fr','o','g'], e: '🐸' },
+          { w: 'clap', p: ['cl','a','p'], e: '👏' },
+          { w: 'sled', p: ['sl','e','d'], e: '🛷' }
+        ],
+        stories: [
+          {
+            id: 's7_1',
+            title: '1. Starlight Unicorn',
+            lines: [
+              'A unicorn has a gold star on her horn.',
+              'A green frog hops past the park slide.',
+              'Sofia and Bluey clap for the unicorn!'
+            ],
+            q: 'What is on the unicorn\'s horn?',
+            opts: ['A gold star', 'A blue hat'],
+            ans: 0
+          },
+          {
+            id: 's7_2',
+            title: '2. Everest\'s Fast Sled',
+            lines: [
+              'Everest is a snow pup with a fast sled.',
+              'Sofia and Everest slip down the hill.',
+              'The Paw Patrol pups clap and cheer!'
+            ],
+            q: 'What does Everest ride down the hill?',
+            opts: ['A fast sled', 'A big bus'],
+            ans: 0
+          },
+          {
+            id: 's7_3',
+            title: '3. Zipline to the Stars',
+            lines: [
+              'Sofia climbs the steps at the park.',
+              'She grabs the zipline and glides fast!',
+              'A fairy waves a star wand from a tree.'
+            ],
+            q: 'What does the fairy wave from a tree?',
+            opts: ['A star wand', 'A green flag'],
+            ans: 0
+          }
+        ]
+      },
+      {
+        id: 's8', lbl: 'Magic e',
+        title: 'Level 8: Silent Magic e (bike, ride, cake)',
+        desc: 'Silent e at the end makes the vowel say its long name!',
+        ph: [
+          { g: 'i_e', h: 'bike (/eye/)' },
+          { g: 'a_e', h: 'cake (/ay/)' },
+          { g: 'o_e', h: 'home (/oh/)' },
+          { g: 'k', h: 'kite (/k/)' }
+        ],
+        words: [
+          { w: 'bike', p: ['b','i_e','k'], e: '🚲' },
+          { w: 'ride', p: ['r','i_e','d'], e: '🎠' },
+          { w: 'cake', p: ['c','a_e','k'], e: '🎂' },
+          { w: 'kite', p: ['k','i_e','t'], e: '🪁' }
+        ],
+        stories: [
+          {
+            id: 's8_1',
+            title: '1. Sofia\'s Rainbow Bike Ride',
+            lines: [
+              'Sofia loves to ride her bike!',
+              'She rides past the park under a rainbow.',
+              'At home, Sofia has sweet rainbow cake!'
+            ],
+            q: 'What does Sofia eat at home?',
+            opts: ['Sweet rainbow cake', 'Green peas'],
+            ans: 0
+          },
+          {
+            id: 's8_2',
+            title: '2. Princess Sofia\'s Rainbow Kite',
+            lines: [
+              'Princess Sofia has a bright rainbow kite.',
+              'She rides her bike to the wide park.',
+              'The kite flies high by a white cloud!'
+            ],
+            q: 'Where does Sofia ride her bike?',
+            opts: ['To the wide park', 'To the store'],
+            ans: 0
+          },
+          {
+            id: 's8_3',
+            title: '3. Unicorn Cake by the Lake',
+            lines: [
+              'Sofia, Dora, and Bluey hike to the lake.',
+              'A fairy brings a magic unicorn cake.',
+              'Everyone smiles and takes a big bite!'
+            ],
+            q: 'What does the fairy bring to the lake?',
+            opts: ['A magic unicorn cake', 'A cold apple'],
+            ans: 0
+          }
+        ]
+      }
+    ];
+
+    // Application state with local storage persistence
+    var st = {
+      u: 0,
+      w: 0,
+      sIdx: 0,
+      stars: 0,
+      done: [],
+      gameMode: 'sound',
+      mysteryPh: null,
+      matchWord: null
+    };
+
+    try {
+      var saved = JSON.parse(localStorage.getItem('sofia_reads_v1') || '{}');
+      if (saved.stars) st.stars = saved.stars;
+      if (saved.done) st.done = saved.done;
+    } catch (e) {}
+
+    function save() {
+      try {
+        localStorage.setItem('sofia_reads_v1', JSON.stringify({ stars: st.stars, done: st.done }));
+      } catch (e) {}
+    }
+
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(function(){ el.classList.add('hidden'); }, 2800);
+    }
+
+    function burstConfetti() {
+      var layer = document.getElementById('confettiLayer');
+      var emojis = ['⭐', '🦄', '🌈', '✨', '💖', '🎉'];
+      for (var i = 0; i < 18; i++) {
+        var span = document.createElement('span');
+        span.textContent = emojis[i % emojis.length];
+        span.style.position = 'absolute';
+        span.style.left = (10 + Math.random() * 80) + '%';
+        span.style.top = (20 + Math.random() * 40) + '%';
+        span.style.fontSize = (20 + Math.random() * 18) + 'px';
+        span.style.transition = 'transform 1s ease-out, opacity 1s ease-out';
+        layer.appendChild(span);
+        (function(s){
+          requestAnimationFrame(function(){
+            s.style.transform = 'translateY(-120px) scale(1.4) rotate(' + (Math.random()*90 - 45) + 'deg)';
+            s.style.opacity = '0';
+          });
+          setTimeout(function(){ s.remove(); }, 1050);
+        })(span);
+      }
+    }
+
+    function awardStar(key, label) {
+      var prevStickers = STICKERS.filter(function(s){ return st.stars >= s.stars; }).length;
+      if (st.done.indexOf(key) === -1) {
+        st.done.push(key);
+        st.stars++;
+        save();
+        burstConfetti();
+        var newStickers = STICKERS.filter(function(s){ return st.stars >= s.stars; }).length;
+        if (newStickers > prevStickers) {
+          var unlocked = STICKERS[newStickers - 1];
+          toast('🎉 ' + label + ' +1 Star! New Sticker: ' + unlocked.icon + ' ' + unlocked.name + '!');
+        } else {
+          toast('⭐ ' + label + ' (+1 Star!)');
+        }
+        render();
+      } else {
+        toast('⭐ You already earned that star—keep exploring!');
+      }
+    }
+
+    /**
+     * Renders the active unit's letter tiles, blending board, word bank, and 3-story selector.
+     */
+    function render() {
+      document.getElementById('starCount').textContent = st.stars;
+      var unlockedCount = STICKERS.filter(function(s){ return st.stars >= s.stars; }).length;
+      document.getElementById('stickerUnlockedCount').textContent = unlockedCount;
+
+      var unit = UNITS[st.u] || UNITS[0];
+      var activeStory = unit.stories[st.sIdx] || unit.stories[0];
+      document.getElementById('unitBadge').textContent = 'Level ' + (st.u + 1) + ' of ' + UNITS.length;
+      document.getElementById('unitTitle').textContent = unit.title;
+      document.getElementById('unitFocusDesc').textContent = unit.desc;
+
+      var tabs = document.getElementById('unitTabs');
+      tabs.innerHTML = '';
+      UNITS.forEach(function(item, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        var doneCount = item.stories.filter(function(sr){ return st.done.indexOf(sr.id) > -1; }).length;
+        b.className = 'px-3 py-2.5 rounded-2xl border-2 text-left transition ' +
+          (i === st.u ? 'bg-purple-600 text-white border-purple-600 shadow-sm' : 'bg-slate-50 hover:bg-purple-50 border-slate-200');
+        b.innerHTML = '<div class="text-[11px] font-extrabold opacity-85">' + (doneCount ? '⭐ ' + doneCount + '/3' : 'Level ' + (i + 1)) + '</div>' +
+                      '<div class="text-xs sm:text-sm font-black truncate">' + item.lbl + '</div>';
+        b.onclick = function() {
+          st.u = i;
+          st.w = 0;
+          st.sIdx = 0;
+          render();
+          setupGames(UNITS[i]);
+        };
+        tabs.appendChild(b);
+      });
+
+      var pb = document.getElementById('phonemeBoard');
+      pb.innerHTML = '';
+      unit.ph.forEach(function(p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile bg-teal-50 border-2 border-teal-200 rounded-3xl p-4 text-center shadow-sm';
+        b.innerHTML = '<div class="text-4xl sm:text-5xl font-black text-teal-900">' + p.g.replace('_e', ' _ e') + '</div>' +
+                      '<div class="text-xs sm:text-sm font-extrabold text-teal-700 mt-1.5">🔊 ' + p.h + '</div>';
+        b.onclick = function() { saySound(p.g, b); };
+        pb.appendChild(b);
+      });
+
+      var word = unit.words[st.w] || unit.words[0];
+      document.getElementById('activeWordEmoji').textContent = word.e;
+      var wt = document.getElementById('activeWordTiles');
+      wt.innerHTML = '';
+      word.p.forEach(function(part, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'bt_' + idx;
+        b.className = 'tile min-w-[72px] h-20 px-5 rounded-2xl bg-white border-2 border-indigo-300 text-4xl font-black text-indigo-950 shadow-sm';
+        b.textContent = part.replace('_e', ' _ e');
+        b.onclick = function() { saySound(part, b); };
+        wt.appendChild(b);
+      });
+      document.getElementById('activeWordGloss').textContent = word.w;
+
+      var wb = document.getElementById('wordBankGrid');
+      wb.innerHTML = '';
+      unit.words.forEach(function(item, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-4 py-3.5 rounded-2xl border-2 text-left flex justify-between items-center font-black text-base transition ' +
+          (idx === st.w ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white hover:bg-indigo-50 border-slate-200');
+        b.textContent = item.e + ' ' + item.w + ' 🔊';
+        b.onclick = function() {
+          st.w = idx;
+          render();
+          speakNow(item.w, 0.9);
+        };
+        wb.appendChild(b);
+      });
+
+      // Render Story Selector Tabs (3 stories per level)
+      var sTabs = document.getElementById('storyTabs');
+      sTabs.innerHTML = '';
+      unit.stories.forEach(function(sr, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        var srDone = st.done.indexOf(sr.id) > -1;
+        b.className = 'px-3.5 py-2.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-black transition ' +
+          (idx === st.sIdx ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-emerald-50/60 hover:bg-emerald-100 text-emerald-950 border-emerald-200');
+        b.textContent = (srDone ? '⭐ ' : '📖 ') + sr.title;
+        b.onclick = function() {
+          st.sIdx = idx;
+          render();
+        };
+        sTabs.appendChild(b);
+      });
+
+      document.getElementById('storyTitle').textContent = activeStory.title;
+      var ss = document.getElementById('storySentences');
+      ss.innerHTML = '';
+      activeStory.lines.forEach(function(line) {
+        var row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 bg-emerald-50/50 border-2 border-emerald-100 rounded-2xl px-4 py-3.5';
+        var p = document.createElement('p');
+        p.className = 'text-lg sm:text-xl font-black text-slate-900';
+        p.textContent = line;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'no-print w-11 h-11 rounded-2xl bg-white hover:bg-emerald-100 border-2 border-emerald-200 text-lg font-bold shadow-sm shrink-0';
+        b.textContent = '🔊';
+        b.onclick = function() { speakNow(line, 0.85); };
+        row.appendChild(p);
+        row.appendChild(b);
+        ss.appendChild(row);
+      });
+
+      document.getElementById('compQuestion').textContent = activeStory.q;
+      var co = document.getElementById('compOptions');
+      co.innerHTML = '';
+      activeStory.opts.forEach(function(opt, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-4 py-2.5 rounded-2xl bg-white hover:bg-indigo-600 hover:text-white border-2 border-indigo-200 text-sm font-black transition';
+        b.textContent = opt;
+        b.onclick = function() {
+          if (idx === activeStory.ans) {
+            awardStar(activeStory.id + '_q', 'Awesome Answer!');
+          } else {
+            toast('Read Sofia\'s story again and give it another try!');
+          }
+        };
+        co.appendChild(b);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById('btnSoundOut').onclick = function() {
+      var w = UNITS[st.u].words[st.w];
+      w.p.forEach(function(part, i) {
+        setTimeout(function() { saySound(part, document.getElementById('bt_' + i)); }, i * 680);
+      });
+      setTimeout(function() { speakNow(w.w, 0.85); }, w.p.length * 680 + 220);
+    };
+    document.getElementById('btnBlendWord').onclick = function() {
+      speakNow(UNITS[st.u].words[st.w].w, 0.95);
+    };
+    document.getElementById('btnReadSlow').onclick = function() {
+      var sr = UNITS[st.u].stories[st.sIdx];
+      speakNow(sr.lines.join(' '), 0.75);
+    };
+    document.getElementById('btnReadNormal').onclick = function() {
+      var sr = UNITS[st.u].stories[st.sIdx];
+      speakNow(sr.lines.join(' '), 1.0);
+    };
+    document.getElementById('btnCompleteStory').onclick = function() {
+      var sr = UNITS[st.u].stories[st.sIdx];
+      awardStar(sr.id, 'Finished "' + sr.title + '"!');
+    };
+        sc.appendChild(b);
+      });
+
+      var wList = unit.words.slice();
+      st.matchWord = wList[Math.floor(Math.random() * wList.length)];
+      document.getElementById('matchGameEmoji').textContent = st.matchWord.e;
+      var mc = document.getElementById('matchGameChoices');
+      mc.innerHTML = '';
+      wList.forEach(function(item) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile bg-white border-2 border-amber-300 rounded-2xl py-3.5 px-3 text-xl font-black text-slate-900 shadow-sm';
+        b.textContent = item.w;
+        b.onclick = function() {
+          if (item.w === st.matchWord.w) {
+            speakNow(item.w, 0.95);
+            b.classList.add('bg-emerald-100', 'border-emerald-500');
+            awardStar(unit.id + '_g2_' + item.w, 'Picture Match Win!');
+            setTimeout(function(){ setupGames(unit); }, 900);
+          } else {
+            speakNow(item.w, 0.9);
+            toast('That word is "' + item.w + '". Try again!');
+          }
+        };
+        mc.appendChild(b);
+      });
+    }
+
+    /**
+     * Renders the active unit's letter tiles, blending board, word bank, and story.
+     */
+    function render() {
+      document.getElementById('starCount').textContent = st.stars;
+      var unlockedCount = STICKERS.filter(function(s){ return st.stars >= s.stars; }).length;
+      document.getElementById('stickerUnlockedCount').textContent = unlockedCount;
+
+      var unit = UNITS[st.u] || UNITS[0];
+      document.getElementById('unitBadge').textContent = 'Level ' + (st.u + 1) + ' of ' + UNITS.length;
+      document.getElementById('unitTitle').textContent = unit.title;
+      document.getElementById('unitFocusDesc').textContent = unit.desc;
+
+      var tabs = document.getElementById('unitTabs');
+      tabs.innerHTML = '';
+      UNITS.forEach(function(item, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        var isDone = st.done.indexOf(item.id) > -1;
+        b.className = 'px-3 py-2.5 rounded-2xl border-2 text-left transition ' +
+          (i === st.u ? 'bg-purple-600 text-white border-purple-600 shadow-sm' : 'bg-slate-50 hover:bg-purple-50 border-slate-200');
+        b.innerHTML = '<div class="text-[11px] font-extrabold opacity-85">' + (isDone ? '⭐ Done' : 'Level ' + (i + 1)) + '</div>' +
+                      '<div class="text-xs sm:text-sm font-black truncate">' + item.lbl + '</div>';
+        b.onclick = function() {
+          st.u = i;
+          st.w = 0;
+          render();
+          setupGames(UNITS[i]);
+        };
+        tabs.appendChild(b);
+      });
+
+      var pb = document.getElementById('phonemeBoard');
+      pb.innerHTML = '';
+      unit.ph.forEach(function(p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile bg-teal-50 border-2 border-teal-200 rounded-3xl p-4 text-center shadow-sm';
+        b.innerHTML = '<div class="text-4xl sm:text-5xl font-black text-teal-900">' + p.g.replace('_e', ' _ e') + '</div>' +
+                      '<div class="text-xs sm:text-sm font-extrabold text-teal-700 mt-1.5">🔊 ' + p.h + '</div>';
+        b.onclick = function() { saySound(p.g, b); };
+        pb.appendChild(b);
+      });
+
+      var word = unit.words[st.w] || unit.words[0];
+      document.getElementById('activeWordEmoji').textContent = word.e;
+      var wt = document.getElementById('activeWordTiles');
+      wt.innerHTML = '';
+      word.p.forEach(function(part, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'bt_' + idx;
+        b.className = 'tile min-w-[72px] h-20 px-5 rounded-2xl bg-white border-2 border-indigo-300 text-4xl font-black text-indigo-950 shadow-sm';
+        b.textContent = part.replace('_e', ' _ e');
+        b.onclick = function() { saySound(part, b); };
+        wt.appendChild(b);
+      });
+      document.getElementById('activeWordGloss').textContent = word.w;
+
+      var wb = document.getElementById('wordBankGrid');
+      wb.innerHTML = '';
+      unit.words.forEach(function(item, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-4 py-3.5 rounded-2xl border-2 text-left flex justify-between items-center font-black text-base transition ' +
+          (idx === st.w ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white hover:bg-indigo-50 border-slate-200');
+        b.textContent = item.e + ' ' + item.w + ' 🔊';
+        b.onclick = function() {
+          st.w = idx;
+          render();
+          speakNow(item.w, 0.9);
+        };
+        wb.appendChild(b);
+      });
+
+      document.getElementById('storyTitle').textContent = unit.stTitle;
+      var ss = document.getElementById('storySentences');
+      ss.innerHTML = '';
+      unit.st.forEach(function(line) {
+        var row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 bg-emerald-50/50 border-2 border-emerald-100 rounded-2xl px-4 py-3.5';
+        var p = document.createElement('p');
+        p.className = 'text-lg sm:text-xl font-black text-slate-900';
+        p.textContent = line;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'no-print w-11 h-11 rounded-2xl bg-white hover:bg-emerald-100 border-2 border-emerald-200 text-lg font-bold shadow-sm shrink-0';
+        b.textContent = '🔊';
+        b.onclick = function() { speakNow(line, 0.85); };
+        row.appendChild(p);
+        row.appendChild(b);
+        ss.appendChild(row);
+      });
+
+      document.getElementById('compQuestion').textContent = unit.q;
+      var co = document.getElementById('compOptions');
+      co.innerHTML = '';
+      unit.opts.forEach(function(opt, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-4 py-2.5 rounded-2xl bg-white hover:bg-indigo-600 hover:text-white border-2 border-indigo-200 text-sm font-black transition';
+        b.textContent = opt;
+        b.onclick = function() {
+          if (idx === unit.ans) {
+            awardStar(unit.id + '_q', 'Awesome Answer!');
+          } else {
+            toast('Read Sofia\'s story again and give it another try!');
+          }
+        };
+        co.appendChild(b);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById('btnSoundOut').onclick = function() {
+      var w = UNITS[st.u].words[st.w];
+      w.p.forEach(function(part, i) {
+        setTimeout(function() { saySound(part, document.getElementById('bt_' + i)); }, i * 680);
+      });
+      setTimeout(function() { speakNow(w.w, 0.85); }, w.p.length * 680 + 220);
+    };
+    document.getElementById('btnBlendWord').onclick = function() {
+      speakNow(UNITS[st.u].words[st.w].w, 0.95);
+    };
+    document.getElementById('btnReadSlow').onclick = function() {
+      speakNow(UNITS[st.u].st.join(' '), 0.75);
+    };
+    document.getElementById('btnReadNormal').onclick = function() {
+      speakNow(UNITS[st.u].st.join(' '), 1.0);
+    };
+    document.getElementById('btnCompleteStory').onclick = function() {
+      var u = UNITS[st.u];
+      awardStar(u.id, 'Finished "' + u.stTitle + '"!');
+    };
+
+    document.getElementById('tabGameSound').onclick = function() {
+      st.gameMode = 'sound';
+      document.getElementById('tabGameSound').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-pink-600 text-white';
+      document.getElementById('tabGameMatch').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-pink-900';
+      document.getElementById('gameSoundBox').classList.remove('hidden');
+      document.getElementById('gameMatchBox').classList.add('hidden');
+    };
+    document.getElementById('tabGameMatch').onclick = function() {
+      st.gameMode = 'match';
+      document.getElementById('tabGameMatch').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-500 text-white';
+      document.getElementById('tabGameSound').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-pink-900';
+      document.getElementById('gameMatchBox').classList.remove('hidden');
+      document.getElementById('gameSoundBox').classList.add('hidden');
+    };
+    document.getElementById('btnPlayMysterySound').onclick = function() {
+      if (st.mysteryPh) saySound(st.mysteryPh.g, this);
+    };
+    document.getElementById('btnMatchHint').onclick = function() {
+      if (st.matchWord) speakNow(st.matchWord.w, 0.85);
+    };
+
+    document.getElementById('btnStickers').onclick = function() {
+      var grid = document.getElementById('stickerGrid');
+      grid.innerHTML = '';
+      STICKERS.forEach(function(item) {
+        var unlocked = st.stars >= item.stars;
+        var card = document.createElement('div');
+        card.className = 'rounded-2xl p-3.5 border-2 text-center ' +
+          (unlocked ? 'bg-purple-50 border-purple-300 pop-in' : 'bg-slate-100 border-slate-200 opacity-60');
+        card.innerHTML = '<div class="text-4xl mb-1">' + (unlocked ? item.icon : '🔒') + '</div>' +
+                         '<div class="text-xs font-black text-slate-900">' + item.name + '</div>' +
+                         '<div class="text-[11px] font-bold text-purple-700 mt-0.5">' + (unlocked ? 'Unlocked!' : item.stars + ' ⭐ needed') + '</div>';
+        grid.appendChild(card);
+      });
+      document.getElementById('stickerModal').classList.remove('hidden');
+      document.getElementById('stickerModal').classList.add('flex');
+    };
+    document.getElementById('btnCloseStickerModal').onclick = function() {
+      document.getElementById('stickerModal').classList.add('hidden');
+    };
+
+    document.getElementById('btnReport').onclick = function() {
+      document.getElementById('modalStarCount').textContent = st.stars;
+      document.getElementById('reportDate').textContent = new Date().toLocaleDateString();
+      var cl = document.getElementById('completedList');
+      cl.innerHTML = '';
+      var completedStories = [];
+      UNITS.forEach(function(u) {
+        u.stories.forEach(function(sr) {
+          if (st.done.indexOf(sr.id) > -1) {
+            completedStories.push(u.lbl + ': ' + sr.title);
+          }
+        });
+      });
+      if (completedStories.length) {
+        completedStories.forEach(function(label) {
+          var li = document.createElement('li');
+          li.className = 'bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200 text-emerald-950';
+          li.textContent = '⭐ Read: ' + label;
+          cl.appendChild(li);
+        });
+      } else {
+        var li = document.createElement('li');
+        li.className = 'bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600';
+        li.textContent = 'No stories completed yet—tap "I Read This Story!" after reading!';
+        cl.appendChild(li);
+      }
+      document.getElementById('btnClearStep1').classList.remove('hidden');
+      document.getElementById('clearConfirmBox').classList.add('hidden');
+      document.getElementById('reportModal').classList.remove('hidden');
+      document.getElementById('reportModal').classList.add('flex');
+    };
+    document.getElementById('btnCloseModal').onclick = function() {
+      document.getElementById('reportModal').classList.add('hidden');
+    };
+    document.getElementById('btnPrintReport').onclick = function() {
+      window.print();
+    };
+    document.getElementById('btnClearStep1').onclick = function() {
+      document.getElementById('btnClearStep1').classList.add('hidden');
+      document.getElementById('clearConfirmBox').classList.remove('hidden');
+      document.getElementById('clearConfirmBox').classList.add('flex');
+    };
+    document.getElementById('btnClearNo').onclick = function() {
+      document.getElementById('btnClearStep1').classList.remove('hidden');
+      document.getElementById('clearConfirmBox').classList.add('hidden');
+    };
+    document.getElementById('btnClearYes').onclick = function() {
+      st.stars = 0;
+      st.done = [];
+      save();
+      document.getElementById('btnCloseModal').click();
+      render();
+      toast('🗑️ Stars and stickers reset.');
+    };
+
+    render();
+    setupGames(UNITS[0]);
+  </script>
+</body>
+</html>
