@@ -177,6 +177,107 @@
       </div>
     </section>
   </main>
+
+  <!-- Sticker Chest Modal -->
+  <div id="stickerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-purple-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black text-purple-950">🌈 Sofia's Sticker Book</h3>
+        <button id="btnCloseStickerModal" type="button" class="text-xl font-black px-2 text-slate-500 hover:text-slate-900">✕</button>
+      </div>
+      <p class="text-sm font-bold text-slate-600">Earn stars by playing games and reading stories to unlock all 8 magic stickers!</p>
+      <div id="stickerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-black">🖨️ Sofia's Reading Report</h3>
+        <button id="btnCloseModal" type="button" class="no-print text-xl font-black px-2">✕</button>
+      </div>
+      <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex justify-between items-center">
+        <div>
+          <div class="text-xs font-extrabold uppercase text-amber-800">Reader: Sofia</div>
+          <div class="text-2xl font-black text-amber-950">⭐ <span id="modalStarCount">0</span> Stars Earned</div>
+        </div>
+        <div id="reportDate" class="text-xs font-bold text-amber-900"></div>
+      </div>
+      <ul id="completedList" class="space-y-1.5 text-sm font-bold max-h-44 overflow-y-auto"></ul>
+      <div class="no-print flex justify-between items-center pt-3 border-t border-slate-200">
+        <button id="btnPrintReport" type="button" class="px-4 py-2 rounded-2xl bg-teal-600 text-white text-sm font-black">🖨️ Print / Save PDF</button>
+        <div class="flex items-center gap-2">
+          <button id="btnClearStep1" type="button" class="px-3 py-2 rounded-2xl bg-slate-100 text-xs font-bold">🗑️ Reset Stars</button>
+          <div id="clearConfirmBox" class="hidden items-center gap-1">
+            <button id="btnClearYes" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Yes, Reset</button>
+            <button id="btnClearNo" type="button" class="px-3 py-1.5 rounded-xl bg-slate-200 text-xs font-bold">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // True short /a/ sound ('ah' at brighter pitch 1.18) + verified consonants & blends
+    var SOUNDS = {
+      a:'ah', e:'eh', i:'ih', o:'aw', u:'uh',
+      a_e:'ay', ai:'ay', ay:'ay', ee:'ee', ea:'ee', i_e:'eye', o_e:'oh', oa:'oh', u_e:'oo',
+      ar:'are', or:'or', er:'er',
+      b:'buh', c:'kuh', k:'kuh', ck:'kuh', d:'duh', f:'fuh', g:'guh', h:'huh', j:'juh',
+      l:'luh', m:'muh', n:'nuh', p:'puh', r:'ruh', s:'suh', t:'tuh', v:'vuh', w:'wuh', y:'yuh', z:'zuh',
+      sh:'shuh', ch:'chuh', th:'thuh', wh:'wuh', ng:'ung',
+      st:'stuh', sl:'sluh', fr:'fruh', cl:'cluh', bl:'bluh', tr:'truh', gr:'gruh'
+    };
+
+    var enVoice = null;
+    function pickVoice() {
+      if (!('speechSynthesis' in window)) return;
+      var voices = window.speechSynthesis.getVoices() || [];
+      enVoice = voices.find(function(v){ return v.lang === 'en-US'; }) ||
+                voices.find(function(v){ return v.lang && v.lang.indexOf('en') === 0; }) || null;
+    }
+    if ('speechSynthesis' in window) {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
+
+    function speakNow(txt, rate, pitch) {
+      if (!('speechSynthesis' in window)) {
+        toast('Audio is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      var u = new SpeechSynthesisUtterance(txt);
+      if (enVoice) u.voice = enVoice;
+      u.lang = 'en-US';
+      u.volume = 1;
+      u.rate = rate || 1.0;
+      u.pitch = pitch || 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    function saySound(g, el) {
+      if (el) {
+        el.classList.add('speaking');
+        setTimeout(function(){ el.classList.remove('speaking'); }, 400);
+      }
+      var key = String(g).toLowerCase();
+      speakNow(SOUNDS[key] || g, 1.08, key === 'a' ? 1.18 : 1.0);
+    }
+
+    var STICKERS = [
+      { stars: 1, icon: '🦄', name: 'Magic Unicorn' },
+      { stars: 3, icon: '🐾', name: 'Paw Patrol Pup' },
+      { stars: 5, icon: '🌈', name: 'Sparkle Rainbow' },
+      { stars: 8, icon: '🧚', name: 'Garden Fairy' },
+      { stars: 11, icon: '👑', name: 'Princess Crown' },
+      { stars: 14, icon: '🎒', name: 'Dora Backpack' },
+      { stars: 18, icon: '🚲', name: 'Sofia\'s Bike' },
+      { stars: 22, icon: '🛝', name: 'Park Zipline Star' }
+    ];
+
     // 8 Progressive Phonics Units with 3 decodable stories per level (24 stories total)
     var UNITS = [
       {
@@ -850,6 +951,30 @@
       var sr = UNITS[st.u].stories[st.sIdx];
       awardStar(sr.id, 'Finished "' + sr.title + '"!');
     };
+
+    /**
+     * Populates the two interactive mini-games for the active unit.
+     */
+    function setupGames(unit) {
+      var phList = unit.ph.slice();
+      st.mysteryPh = phList[Math.floor(Math.random() * phList.length)];
+      var sc = document.getElementById('soundGameChoices');
+      sc.innerHTML = '';
+      phList.forEach(function(item) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile bg-white border-2 border-pink-300 rounded-2xl py-4 px-3 text-3xl font-black text-pink-950 shadow-sm';
+        b.textContent = item.g.replace('_e', ' _ e');
+        b.onclick = function() {
+          if (item.g === st.mysteryPh.g) {
+            b.classList.add('bg-emerald-100', 'border-emerald-500');
+            awardStar(unit.id + '_g1_' + item.g, 'Sound Detective Win!');
+            setTimeout(function(){ setupGames(unit); }, 900);
+          } else {
+            saySound(item.g, b);
+            toast('That letter says /' + item.g.replace('_e','e') + '/. Listen again!');
+          }
+        };
         sc.appendChild(b);
       });
 
@@ -877,141 +1002,6 @@
         mc.appendChild(b);
       });
     }
-
-    /**
-     * Renders the active unit's letter tiles, blending board, word bank, and story.
-     */
-    function render() {
-      document.getElementById('starCount').textContent = st.stars;
-      var unlockedCount = STICKERS.filter(function(s){ return st.stars >= s.stars; }).length;
-      document.getElementById('stickerUnlockedCount').textContent = unlockedCount;
-
-      var unit = UNITS[st.u] || UNITS[0];
-      document.getElementById('unitBadge').textContent = 'Level ' + (st.u + 1) + ' of ' + UNITS.length;
-      document.getElementById('unitTitle').textContent = unit.title;
-      document.getElementById('unitFocusDesc').textContent = unit.desc;
-
-      var tabs = document.getElementById('unitTabs');
-      tabs.innerHTML = '';
-      UNITS.forEach(function(item, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        var isDone = st.done.indexOf(item.id) > -1;
-        b.className = 'px-3 py-2.5 rounded-2xl border-2 text-left transition ' +
-          (i === st.u ? 'bg-purple-600 text-white border-purple-600 shadow-sm' : 'bg-slate-50 hover:bg-purple-50 border-slate-200');
-        b.innerHTML = '<div class="text-[11px] font-extrabold opacity-85">' + (isDone ? '⭐ Done' : 'Level ' + (i + 1)) + '</div>' +
-                      '<div class="text-xs sm:text-sm font-black truncate">' + item.lbl + '</div>';
-        b.onclick = function() {
-          st.u = i;
-          st.w = 0;
-          render();
-          setupGames(UNITS[i]);
-        };
-        tabs.appendChild(b);
-      });
-
-      var pb = document.getElementById('phonemeBoard');
-      pb.innerHTML = '';
-      unit.ph.forEach(function(p) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'tile bg-teal-50 border-2 border-teal-200 rounded-3xl p-4 text-center shadow-sm';
-        b.innerHTML = '<div class="text-4xl sm:text-5xl font-black text-teal-900">' + p.g.replace('_e', ' _ e') + '</div>' +
-                      '<div class="text-xs sm:text-sm font-extrabold text-teal-700 mt-1.5">🔊 ' + p.h + '</div>';
-        b.onclick = function() { saySound(p.g, b); };
-        pb.appendChild(b);
-      });
-
-      var word = unit.words[st.w] || unit.words[0];
-      document.getElementById('activeWordEmoji').textContent = word.e;
-      var wt = document.getElementById('activeWordTiles');
-      wt.innerHTML = '';
-      word.p.forEach(function(part, idx) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.id = 'bt_' + idx;
-        b.className = 'tile min-w-[72px] h-20 px-5 rounded-2xl bg-white border-2 border-indigo-300 text-4xl font-black text-indigo-950 shadow-sm';
-        b.textContent = part.replace('_e', ' _ e');
-        b.onclick = function() { saySound(part, b); };
-        wt.appendChild(b);
-      });
-      document.getElementById('activeWordGloss').textContent = word.w;
-
-      var wb = document.getElementById('wordBankGrid');
-      wb.innerHTML = '';
-      unit.words.forEach(function(item, idx) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'px-4 py-3.5 rounded-2xl border-2 text-left flex justify-between items-center font-black text-base transition ' +
-          (idx === st.w ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white hover:bg-indigo-50 border-slate-200');
-        b.textContent = item.e + ' ' + item.w + ' 🔊';
-        b.onclick = function() {
-          st.w = idx;
-          render();
-          speakNow(item.w, 0.9);
-        };
-        wb.appendChild(b);
-      });
-
-      document.getElementById('storyTitle').textContent = unit.stTitle;
-      var ss = document.getElementById('storySentences');
-      ss.innerHTML = '';
-      unit.st.forEach(function(line) {
-        var row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-3 bg-emerald-50/50 border-2 border-emerald-100 rounded-2xl px-4 py-3.5';
-        var p = document.createElement('p');
-        p.className = 'text-lg sm:text-xl font-black text-slate-900';
-        p.textContent = line;
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'no-print w-11 h-11 rounded-2xl bg-white hover:bg-emerald-100 border-2 border-emerald-200 text-lg font-bold shadow-sm shrink-0';
-        b.textContent = '🔊';
-        b.onclick = function() { speakNow(line, 0.85); };
-        row.appendChild(p);
-        row.appendChild(b);
-        ss.appendChild(row);
-      });
-
-      document.getElementById('compQuestion').textContent = unit.q;
-      var co = document.getElementById('compOptions');
-      co.innerHTML = '';
-      unit.opts.forEach(function(opt, idx) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'px-4 py-2.5 rounded-2xl bg-white hover:bg-indigo-600 hover:text-white border-2 border-indigo-200 text-sm font-black transition';
-        b.textContent = opt;
-        b.onclick = function() {
-          if (idx === unit.ans) {
-            awardStar(unit.id + '_q', 'Awesome Answer!');
-          } else {
-            toast('Read Sofia\'s story again and give it another try!');
-          }
-        };
-        co.appendChild(b);
-      });
-    }
-
-    // Event Listeners
-    document.getElementById('btnSoundOut').onclick = function() {
-      var w = UNITS[st.u].words[st.w];
-      w.p.forEach(function(part, i) {
-        setTimeout(function() { saySound(part, document.getElementById('bt_' + i)); }, i * 680);
-      });
-      setTimeout(function() { speakNow(w.w, 0.85); }, w.p.length * 680 + 220);
-    };
-    document.getElementById('btnBlendWord').onclick = function() {
-      speakNow(UNITS[st.u].words[st.w].w, 0.95);
-    };
-    document.getElementById('btnReadSlow').onclick = function() {
-      speakNow(UNITS[st.u].st.join(' '), 0.75);
-    };
-    document.getElementById('btnReadNormal').onclick = function() {
-      speakNow(UNITS[st.u].st.join(' '), 1.0);
-    };
-    document.getElementById('btnCompleteStory').onclick = function() {
-      var u = UNITS[st.u];
-      awardStar(u.id, 'Finished "' + u.stTitle + '"!');
-    };
 
     document.getElementById('tabGameSound').onclick = function() {
       st.gameMode = 'sound';
