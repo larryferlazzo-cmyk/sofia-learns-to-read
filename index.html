@@ -34,13 +34,9 @@
   </style>
 </head>
 <body class="min-h-screen pb-12">
-  <!-- Toast Banner -->
   <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-purple-900 text-white px-6 py-3.5 rounded-full shadow-2xl text-sm sm:text-base font-extrabold text-center max-w-[90vw]"></div>
-
-  <!-- Confetti Layer -->
   <div id="confettiLayer" class="no-print fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
 
-  <!-- Header -->
   <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur border-b-2 border-purple-100 shadow-sm">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -63,53 +59,47 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <!-- Level Picker -->
     <section class="no-print bg-white rounded-3xl p-4 sm:p-5 border-2 border-purple-100 shadow-sm">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-black uppercase tracking-wider text-purple-700">🌈 Pick Sofia's Reading Adventure</span>
-        <span id="unitBadge" class="text-xs font-extrabold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">Level 1 of 8</span>
+        <span id="unitBadge" class="text-xs font-extrabold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">Level 1 of 10</span>
       </div>
-      <div id="unitTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+      <div id="unitTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
     </section>
 
-    <!-- Step 1: Letter-Sound Lab -->
     <section class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-teal-100 shadow-sm">
       <div class="mb-4">
-        <span class="inline-block text-xs font-black uppercase text-teal-800 bg-teal-100 px-3 py-1 rounded-full mb-1.5">Step 1 • Letter-Sound Lab</span>
+        <span class="inline-block text-xs font-black uppercase text-teal-700 bg-teal-50 px-3 py-1 rounded-full mb-1">Step 1 • Letter-Sound Lab</span>
         <h2 id="unitTitle" class="text-xl sm:text-2xl font-black text-slate-900">Level 1: Short /a/ &amp; First Letters</h2>
-        <p id="unitFocusDesc" class="text-sm font-bold text-slate-600">Tap each letter to hear its pure sound! Then blend Sofia's first words.</p>
+        <p id="unitFocusDesc" class="text-sm font-bold text-slate-600">Tap any letter tile below to hear its pure sound!</p>
       </div>
-      <div id="phonemeBoard" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+      <div id="phonemeBoard" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
     </section>
 
-    <!-- Step 2: Tap-to-Blend Words -->
     <section class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-indigo-100 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <span class="inline-block text-xs font-black uppercase text-indigo-800 bg-indigo-100 px-3 py-1 rounded-full mb-1.5">Step 2 • Tap-to-Blend Words</span>
-          <h3 class="text-lg sm:text-xl font-black text-slate-900">Tap Each Sound, Then Blend!</h3>
+          <span class="inline-block text-xs font-black uppercase text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full mb-1">Step 2 • Tap-to-Blend Words</span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">Tap Each Sound, Then Blend the Word!</h3>
         </div>
-        <div class="no-print flex flex-wrap gap-2">
-          <button id="btnSoundOut" type="button" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black shadow-sm transition">🐢 Sound Out Slowly</button>
-          <button id="btnBlendWord" type="button" class="px-4 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-black shadow-sm transition">🐇 Say Whole Word</button>
+        <div class="no-print flex gap-2">
+          <button id="btnSoundOut" type="button" class="px-4 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-black shadow-sm transition">🐢 Sound Out Slowly</button>
+          <button id="btnBlendWord" type="button" class="px-4 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-black shadow-sm transition">🐇 Say Whole Word</button>
         </div>
       </div>
-
-      <div class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border-2 border-dashed border-indigo-200 rounded-3xl p-5 text-center mb-5">
+      <div class="bg-gradient-to-b from-indigo-50/70 to-purple-50/70 border-2 border-dashed border-indigo-200 rounded-3xl p-5 text-center mb-5">
         <div id="activeWordEmoji" class="text-5xl mb-2">🐱</div>
-        <div id="activeWordTiles" class="flex flex-wrap justify-center gap-3 my-2"></div>
+        <div id="activeWordTiles" class="flex flex-wrap justify-center gap-2.5 my-2"></div>
         <p id="activeWordGloss" class="text-base font-black text-indigo-900 mt-1">cat</p>
       </div>
-
-      <div id="wordBankGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <div id="wordBankGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
     </section>
 
-    <!-- Step 3: Mini-Games -->
     <section class="no-print bg-white rounded-3xl p-5 sm:p-7 border-2 border-pink-100 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <span class="inline-block text-xs font-black uppercase text-pink-800 bg-pink-100 px-3 py-1 rounded-full mb-1.5">Step 3 • Play &amp; Win Stars!</span>
-          <h3 class="text-lg sm:text-xl font-black text-slate-900">Sofia's Phonics Mini-Games</h3>
+          <span class="inline-block text-xs font-black uppercase text-pink-700 bg-pink-50 px-3 py-1 rounded-full mb-1">Step 3 • Play &amp; Win Stars</span>
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">Sofia's Phonics Games</h3>
         </div>
         <div class="inline-flex rounded-2xl bg-pink-100/80 p-1">
           <button id="tabGameSound" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-pink-600 text-white">🕵️‍♀️ Sound Detective</button>
@@ -117,51 +107,42 @@
         </div>
       </div>
 
-      <!-- Game 1: Sound Detective -->
-      <div id="gameSoundBox" class="bg-pink-50/70 border-2 border-pink-200 rounded-3xl p-5 text-center space-y-4">
-        <p class="text-sm sm:text-base font-extrabold text-pink-950">Tap the speaker, then tap the letter that makes that sound!</p>
-        <button id="btnPlayMysterySound" type="button" class="px-6 py-3.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-base font-black shadow-md transition">
-          🔊 Hear Mystery Sound
-        </button>
-        <div id="soundGameChoices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto pt-2"></div>
+      <div id="gameSoundBox" class="bg-pink-50/60 border-2 border-pink-200 rounded-3xl p-5 text-center space-y-4">
+        <p class="text-sm sm:text-base font-extrabold text-pink-950">Tap the speaker to hear a mystery sound, then tap the matching letter!</p>
+        <button id="btnPlayMysterySound" type="button" class="px-6 py-3 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-base font-black shadow-md transition">🔊 Hear Mystery Sound</button>
+        <div id="soundGameChoices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto"></div>
       </div>
 
-      <!-- Game 2: Picture Match -->
-      <div id="gameMatchBox" class="hidden bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-5 text-center space-y-4">
-        <p class="text-sm sm:text-base font-extrabold text-amber-950">Read the words and tap the one that matches the picture!</p>
+      <div id="gameMatchBox" class="hidden bg-amber-50/60 border-2 border-amber-200 rounded-3xl p-5 text-center space-y-4">
+        <p class="text-sm sm:text-base font-extrabold text-amber-950">Which word matches this picture?</p>
         <div class="flex items-center justify-center gap-3">
-          <span id="matchGameEmoji" class="text-5xl">🐱</span>
-          <button id="btnMatchHint" type="button" class="px-3.5 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-black">🔊 Word Clue</button>
+          <span id="matchGameEmoji" class="text-6xl">🐱</span>
+          <button id="btnMatchHint" type="button" class="px-3.5 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-black">🔊 Hint</button>
         </div>
-        <div id="matchGameChoices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto pt-2"></div>
+        <div id="matchGameChoices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto"></div>
       </div>
     </section>
 
-    <!-- Step 4: Sofia's Decodable Stories -->
     <section class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-emerald-100 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <span class="inline-block text-xs font-black uppercase text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-1.5">Step 4 • Sofia's Stories (3 Per Level!)</span>
-          <h3 id="storyTitle" class="text-xl sm:text-2xl font-black text-slate-900">1. Sofia and Dora's Map</h3>
+          <span class="inline-block text-xs font-black uppercase text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-1">Step 4 • Sofia's Story World</span>
+          <h3 id="storyTitle" class="text-lg sm:text-xl font-black text-slate-900">1. Sofia and Dora's Map</h3>
         </div>
-        <div class="no-print flex flex-wrap gap-2">
-          <button id="btnReadSlow" type="button" class="px-3.5 py-2 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-xs sm:text-sm font-black transition">🐢 Read Slow (0.75x)</button>
-          <button id="btnReadNormal" type="button" class="px-3.5 py-2 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-black transition">🐇 Read Normal (1.0x)</button>
+        <div class="no-print flex gap-2">
+          <button id="btnReadSlow" type="button" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-black transition">🐢 Read Slow</button>
+          <button id="btnReadNormal" type="button" class="px-3.5 py-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-black shadow-sm transition">🐇 Read Story</button>
         </div>
       </div>
 
-      <!-- Story Switcher Tabs -->
-      <div id="storyTabs" class="no-print grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4"></div>
+      <div id="storyTabs" class="no-print grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4"></div>
+      <div id="storySentences" class="space-y-2.5 my-4"></div>
 
-      <!-- Story Lines -->
-      <div id="storySentences" class="space-y-3 my-4"></div>
-
-      <!-- Read Aloud, Voice Recording & Quick Check -->
-      <div class="no-print mt-5 pt-5 border-t-2 border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-teal-50/80 border-2 border-teal-200 rounded-2xl p-4 space-y-3">
+      <div class="no-print mt-5 pt-4 border-t-2 border-emerald-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-teal-50/70 border-2 border-teal-200 rounded-2xl p-4 space-y-3">
           <div>
             <h4 class="text-sm sm:text-base font-black text-teal-950 mb-1">🎙️ Read Aloud &amp; Record Your Voice</h4>
-            <p class="text-xs sm:text-sm font-bold text-teal-800">Record yourself reading the story, listen back, and earn a star!</p>
+            <p class="text-xs font-bold text-teal-800">Record yourself reading Sofia's story, listen back, and earn a star!</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnRecordStory" type="button" class="px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-black shadow-sm transition">
@@ -175,15 +156,13 @@
             <p id="voiceFeedbackText" class="text-xs sm:text-sm font-black text-teal-950"></p>
             <div id="voicePracticeBtns" class="flex flex-wrap gap-1.5"></div>
           </div>
-          <div class="pt-1">
-            <button id="btnCompleteStory" type="button" class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-black shadow-sm transition">
-              ⭐ I Read This Story!
-            </button>
+          <div>
+            <button id="btnCompleteStory" type="button" class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-black shadow-sm transition">⭐ I Read This Story!</button>
           </div>
         </div>
 
-        <div class="bg-indigo-50/80 border-2 border-indigo-200 rounded-2xl p-4">
-          <h4 class="text-sm sm:text-base font-black text-indigo-950 mb-1">💡 Quick Check</h4>
+        <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4">
+          <h4 class="text-sm sm:text-base font-black text-indigo-950 mb-1">💡 Story Question</h4>
           <p id="compQuestion" class="text-xs sm:text-sm font-extrabold text-slate-800 mb-3"></p>
           <div id="compOptions" class="flex flex-wrap gap-2"></div>
         </div>
@@ -191,34 +170,32 @@
     </section>
   </main>
 
-  <!-- Sticker Chest Modal -->
-  <div id="stickerModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+  <div id="stickerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-purple-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-xl font-black text-purple-950">🎁 Sofia's Magical Sticker Chest</h3>
-        <button id="btnCloseStickerModal" type="button" class="text-xl font-black px-2 text-slate-500 hover:text-slate-900">✕</button>
+        <button id="btnCloseStickerModal" type="button" class="text-xl font-black px-2">✕</button>
       </div>
-      <p class="text-xs sm:text-sm font-bold text-slate-600">Earn stars by playing games and reading stories to unlock every sticker!</p>
-      <div id="stickerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-72 overflow-y-auto p-1"></div>
+      <p class="text-xs sm:text-sm font-bold text-slate-600">Earn stars by reading stories and playing games to unlock all 8 stickers!</p>
+      <div id="stickerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
     </div>
   </div>
 
-  <!-- Progress Report Modal -->
   <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-slate-900">🖨️ Sofia's Reading Stars</h3>
-        <button id="btnCloseModal" type="button" class="no-print text-xl font-black px-2 text-slate-500 hover:text-slate-900">✕</button>
+        <h3 class="text-xl font-black text-amber-950">🖨️ Sofia's Reading Progress</h3>
+        <button id="btnCloseModal" type="button" class="no-print text-xl font-black px-2">✕</button>
       </div>
       <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex justify-between items-center">
         <div class="text-2xl font-black text-amber-950">⭐ <span id="modalStarCount">0</span> Stars</div>
         <div id="reportDate" class="text-xs font-extrabold text-amber-900"></div>
       </div>
-      <ul id="completedList" class="space-y-1.5 text-xs sm:text-sm font-bold max-h-48 overflow-y-auto"></ul>
+      <ul id="completedList" class="space-y-1.5 text-xs sm:text-sm font-bold max-h-44 overflow-y-auto"></ul>
       <div class="no-print flex justify-between items-center pt-3 border-t border-slate-200">
-        <button id="btnPrintReport" type="button" class="px-4 py-2 rounded-2xl bg-purple-600 text-white text-xs sm:text-sm font-black">🖨️ Print / Save PDF</button>
+        <button id="btnPrintReport" type="button" class="px-4 py-2 rounded-2xl bg-purple-600 text-white text-sm font-black">🖨️ Print / Save PDF</button>
         <div class="flex items-center gap-2">
-          <button id="btnClearStep1" type="button" class="px-3 py-2 rounded-2xl bg-slate-100 text-xs font-extrabold">🗑️ Reset</button>
+          <button id="btnClearStep1" type="button" class="px-3 py-2 rounded-2xl bg-slate-100 text-xs font-black">🗑️ Reset Stars</button>
           <div id="clearConfirmBox" class="hidden items-center gap-1">
             <button id="btnClearYes" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black">Yes, Reset</button>
             <button id="btnClearNo" type="button" class="px-3 py-1.5 rounded-xl bg-slate-200 text-xs font-black">Cancel</button>
@@ -229,14 +206,13 @@
   </div>
 
   <script>
-    // True short vowels and crisp hard consonant stops
     var SOUNDS = {
       a:'apple', e:'eh', i:'i-', o:'aw', u:'uh',
-      a_e:'ay', ai:'ay', ay:'ay', ee:'ee', ea:'ee', i_e:'eye', o_e:'oh', oa:'oh', u_e:'oo',
+      a_e:'ay', ai:'ay', ay:'ay', e_e:'ee', ee:'ee', ea:'ee', i_e:'eye', igh:'eye', o_e:'oh', oa:'oh', u_e:'you', ue:'oo',
       ar:'are', or:'or', er:'er',
       b:'buh', c:'kuh', k:'kuh', ck:'kuh', d:'duh', f:'fuh', g:'go', h:'huh', j:'juh',
-      l:'luh', m:'muh', n:'nuh', p:'puh', r:'ruh', s:'suh', t:'tuh', v:'vuh', w:'wuh', y:'yuh', z:'zuh',
-      sh:'shuh', ch:'chuh', th:'thuh', wh:'wuh', ng:'ung', st:'stuh', sl:'sluh', fr:'fruh', cl:'cluh', bl:'bluh', tr:'truh', gr:'gruh'
+      l:'luh', m:'muh', n:'nuh', p:'puh', qu:'kwuh', r:'ruh', s:'suh', t:'tuh', v:'vuh', w:'wuh', y:'yuh', z:'zuh',
+      sh:'shuh', ch:'chuh', th:'thuh', wh:'wuh', ng:'ung', st:'stuh', sl:'sluh', fr:'fruh', cl:'cluh', fl:'fluh', bl:'bluh', tr:'truh'
     };
 
     var enVoice = null;
@@ -263,7 +239,7 @@
       u.lang = 'en-US';
       u.volume = 1;
       u.rate = rate || 1.0;
-      u.pitch = pitch || 1.0;
+      u.pitch = pitch || 1.05;
       window.speechSynthesis.speak(u);
     }
 
@@ -276,7 +252,6 @@
         var now = ctx.currentTime;
         var dur = 0.28;
 
-        // Custom human glottal periodic wave (smooth vocal cord harmonics instead of harsh sawtooth)
         var nHarmonics = 16;
         var real = new Float32Array(nHarmonics);
         var imag = new Float32Array(nHarmonics);
@@ -290,7 +265,6 @@
         osc.frequency.setValueAtTime(205, now);
         osc.frequency.exponentialRampToValueAtTime(192, now + dur);
 
-        // Gentle lowpass warmth filter matching human voice roll-off
         var warmth = ctx.createBiquadFilter();
         warmth.type = 'lowpass';
         warmth.frequency.value = 2600;
@@ -301,7 +275,6 @@
         env.gain.setValueAtTime(0.42, now + dur - 0.06);
         env.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
-        // Exact American English /ae/ formants (F1=660Hz, F2=1720Hz, F3=2410Hz) preserved unchanged
         var formants = [
           { f: 660, q: 4.2, g: 1.0 },
           { f: 1720, q: 5.0, g: 0.62 },
@@ -335,369 +308,458 @@
         playShortA();
         return;
       }
-      var rate = (key === 'g') ? 1.22 : 1.05;
-      speakNow(SOUNDS[key] || g, rate, 1.0);
+      var rate = (key === 'g') ? 1.25 : 1.05;
+      speakNow(SOUNDS[key] || g, rate, 1.05);
     }
 
-    // 8 Phonics Units with 3 decodable stories per level (24 stories total)
     var UNITS = [
       {
         id: 's1', lbl: 'Short a', title: 'Level 1: Short /a/ & First Letters',
-        desc: 'Tap each letter to hear its pure sound! Then blend Sofia\'s first words.',
+        desc: 'Tap each letter to hear its pure sound, then blend words!',
         ph: [
           { g: 'a', h: 'apple (/a/)' },
-          { g: 'c', h: 'cat (/k/)' },
-          { g: 'p', h: 'pup (/p/)' },
-          { g: 't', h: 'top (/t/)' }
+          { g: 's', h: 'Sofia (/s/)' },
+          { g: 'm', h: 'map (/m/)' },
+          { g: 't', h: 'tap (/t/)' }
         ],
         words: [
           { w: 'cat', p: ['c','a','t'], e: '🐱' },
-          { w: 'pat', p: ['p','a','t'], e: '🐾' },
           { w: 'map', p: ['m','a','p'], e: '🗺️' },
-          { w: 'hat', p: ['h','a','t'], e: '👒' }
+          { w: 'hat', p: ['h','a','t'], e: '🎩' },
+          { g: 'tap', w: 'tap', p: ['t','a','p'], e: '✨' }
         ],
         stories: [
           {
             id: 's1_1', title: '1. Sofia and Dora\'s Map',
             lines: [
-              'Sofia has a tan cat.',
-              'Dora has a big map.',
-              'Sofia can pat the cat on the mat.'
+              'Sofia has a big map.',
+              'Dora taps the map and smiles.',
+              'A cute cat sits on Sofia\'s mat!'
             ],
-            q: 'Who has a big map?', opts: ['Dora', 'A frog'], ans: 0
+            q: 'What does Sofia have?', opts: ['A big map', 'A blue bus'], ans: 0
           },
           {
-            id: 's1_2', title: '2. Chase in a Tan Hat',
+            id: 's1_2', title: '2. Chase\'s Blue Hat',
             lines: [
-              'Chase is a Paw Patrol pup.',
-              'Chase sat in a tan hat.',
-              'Sofia and Boots tap the map!'
+              'Chase has a crisp blue hat.',
+              'He taps his badge and runs fast.',
+              'Sofia pats Chase on the head!'
             ],
-            q: 'What is on Chase\'s head?', opts: ['A tan hat', 'A blue cup'], ans: 0
+            q: 'What color is Chase\'s hat?', opts: ['Blue', 'Green'], ans: 0
           },
           {
-            id: 's1_3', title: '3. Bluey\'s Rainbow Mat',
+            id: 's1_3', title: '3. Unicorn Nap',
             lines: [
-              'Bluey sat on a rainbow mat.',
-              'A fat cat sat by Bluey.',
-              'Sofia can pat Bluey and the cat!'
+              'A pink unicorn sits on a soft mat.',
+              'Sofia fans the unicorn with a palm leaf.',
+              'The unicorn takes a happy nap!'
             ],
-            q: 'Where did Bluey sit?', opts: ['On a rainbow mat', 'In a red van'], ans: 0
+            q: 'Where does the pink unicorn sit?', opts: ['On a soft mat', 'In a tree'], ans: 0
           }
         ]
       },
       {
-        id: 's2', lbl: 'Short i', title: 'Level 2: Short /i/ & Zipline Fun',
-        desc: 'Practice the short /i/ sound like in pig and zip!',
+        id: 's2', lbl: 'Short i', title: 'Level 2: Short /i/ & Playful Friends',
+        desc: 'Practice the short /i/ sound like in igloo, pig, and zip!',
         ph: [
           { g: 'i', h: 'igloo (/i/)' },
-          { g: 'z', h: 'zip (/z/)' },
+          { g: 'p', h: 'pink (/p/)' },
           { g: 'g', h: 'go (/g/)' },
-          { g: 'b', h: 'bike (/b/)' }
+          { g: 'z', h: 'zip (/z/)' }
         ],
         words: [
-          { w: 'zip', p: ['z','i','p'], e: '⚡' },
           { w: 'pig', p: ['p','i','g'], e: '🐷' },
-          { w: 'big', p: ['b','i','g'], e: '🐘' },
-          { w: 'dig', p: ['d','i','g'], e: '🐕' }
+          { w: 'zip', p: ['z','i','p'], e: '⚡' },
+          { w: 'sit', p: ['s','i','t'], e: '🪑' },
+          { w: 'big', p: ['b','i','g'], e: '🦄' }
         ],
         stories: [
           {
-            id: 's2_1', title: '1. Zip at the Park!',
+            id: 's2_1', title: '1. Bluey\'s Big Game',
             lines: [
-              'Sofia is at the big park.',
-              'She can zip on the zipline!',
-              'Bluey and Bingo sit by the hill.'
+              'Bluey and Bingo sit in the yard.',
+              'Bluey zips past a big pink pig.',
+              'Sofia giggles and claps!'
             ],
-            q: 'What can Sofia do at the park?', opts: ['Zip on the zipline', 'Swim in a pond'], ans: 0
+            q: 'Who zips past the pink pig?', opts: ['Bluey', 'A turtle'], ans: 0
           },
           {
-            id: 's2_2', title: '2. Rubble Can Dig!',
+            id: 's2_2', title: '2. Marshall\'s Red Rig',
             lines: [
-              'Rubble is a big Paw Patrol pup.',
-              'Rubble can dig in a big pit.',
-              'Sofia sees a little pink pig!'
+              'Marshall sits in his big red rig.',
+              'He spots a little kitten in a pit.',
+              'Marshall lifts the kitten up safe!'
             ],
-            q: 'What can Rubble do in the pit?', opts: ['Dig', 'Nap'], ans: 0
+            q: 'What does Marshall lift up?', opts: ['A little kitten', 'A heavy rock'], ans: 0
           },
           {
-            id: 's2_3', title: '3. Bingo\'s Pink Wig',
+            id: 's2_3', title: '3. Fairy Wand Wish',
             lines: [
-              'Bingo has a silly pink wig.',
-              'Bingo and Bluey sit on a hill.',
-              'Sofia laughs at the big pink wig!'
+              'A tiny fairy has a silver pin.',
+              'She dips her wand in glitter.',
+              'Zip! A sparkly rainbow fills the sky!'
             ],
-            q: 'What color is Bingo\'s wig?', opts: ['Pink', 'Green'], ans: 0
+            q: 'What fills the sky?', opts: ['A sparkly rainbow', 'A snowstorm'], ans: 0
           }
         ]
       },
       {
-        id: 's3', lbl: 'Short o', title: 'Level 3: Short /o/ & Puppy Pals',
-        desc: 'Hear the round short /o/ sound in dog and hop.',
+        id: 's3', lbl: 'Short o', title: 'Level 3: Short /o/ & Paw Patrol',
+        desc: 'Hear the round short /o/ sound in dog, hop, and spot!',
         ph: [
           { g: 'o', h: 'octopus (/o/)' },
           { g: 'd', h: 'dog (/d/)' },
           { g: 'h', h: 'hop (/h/)' },
-          { g: 'l', h: 'log (/l/)' }
+          { g: 'r', h: 'rock (/r/)' }
         ],
         words: [
           { w: 'dog', p: ['d','o','g'], e: '🐶' },
-          { w: 'hop', p: ['h','o','p'], e: '🐇' },
-          { w: 'log', p: ['l','o','g'], e: '🪵' },
-          { w: 'top', p: ['t','o','p'], e: '👑' }
+          { w: 'hop', p: ['h','o','p'], e: '🐰' },
+          { w: 'pot', p: ['p','o','t'], e: '🍯' },
+          { w: 'box', p: ['b','o','x'], e: '🎁' }
         ],
         stories: [
           {
-            id: 's3_1', title: '1. Bluey Can Hop!',
+            id: 's3_1', title: '1. Rubble\'s Toy Box',
             lines: [
-              'Bluey is a fun blue dog.',
-              'Bluey can hop on a big log.',
-              'Sofia claps at the top of the hill!'
+              'Rubble is a happy pup.',
+              'He hops onto a big brown box.',
+              'Inside the box is a shiny top!'
             ],
-            q: 'What can Bluey hop on?', opts: ['A big log', 'A yellow bus'], ans: 0
+            q: 'What is inside the box?', opts: ['A shiny top', 'A cold fish'], ans: 0
           },
           {
-            id: 's3_2', title: '2. Skye on Top!',
+            id: 's3_2', title: '2. Dora\'s Frog Hop',
             lines: [
-              'Skye is a brave pup.',
-              'Skye sits on top of a rock.',
-              'Sofia spots Skye in the sun!'
+              'Dora spots a green frog on a log.',
+              'Hop, hop, hop goes the frog!',
+              'Sofia hops right along with Boots!'
             ],
-            q: 'Where does Skye sit?', opts: ['On top of a rock', 'In a tub'], ans: 0
+            q: 'Where is the green frog?', opts: ['On a log', 'In a bed'], ans: 0
           },
           {
-            id: 's3_3', title: '3. Dora\'s Hot Pot',
+            id: 's3_3', title: '3. Magic Fairy Pot',
             lines: [
-              'Dora has a big red pot.',
-              'Boots hops by the hot pot.',
-              'Sofia and Dora wave at Boots!'
+              'A fairy has a little gold pot.',
+              'She drops in a pink blossom.',
+              'Pop! Out floats a glowing heart!'
             ],
-            q: 'Who hops by the pot?', opts: ['Boots', 'A bear'], ans: 0
+            q: 'What floats out of the gold pot?', opts: ['A glowing heart', 'A dusty boot'], ans: 0
           }
         ]
       },
       {
         id: 's4', lbl: 'Short e & u', title: 'Level 4: Short /e/ & Short /u/',
-        desc: 'Practice short /e/ (red, pet) and short /u/ (pup, fun).',
+        desc: 'Compare short /e/ (red, pet) and short /u/ (sun, pup)!',
         ph: [
           { g: 'e', h: 'egg (/e/)' },
-          { g: 'u', h: 'up (/u/)' },
-          { g: 'r', h: 'rainbow (/r/)' },
-          { g: 'f', h: 'fairy (/f/)' }
+          { g: 'u', h: 'umbrella (/u/)' },
+          { g: 'p', h: 'pup (/p/)' },
+          { g: 's', h: 'sun (/s/)' }
         ],
         words: [
-          { w: 'pup', p: ['p','u','p'], e: '🐕‍🦺' },
-          { w: 'fun', p: ['f','u','n'], e: '🎉' },
+          { w: 'pup', p: ['p','u','p'], e: '🐾' },
+          { w: 'sun', p: ['s','u','n'], e: '☀️' },
           { w: 'red', p: ['r','e','d'], e: '❤️' },
-          { w: 'pet', p: ['p','e','t'], e: '🐇' }
+          { w: 'gem', p: ['g','e','m'], e: '💎' }
         ],
         stories: [
           {
-            id: 's4_1', title: '1. Skye and the Red Gem',
+            id: 's4_1', title: '1. Skye\'s Sunny Run',
             lines: [
-              'Skye is a fast Paw Patrol pup.',
-              'Sofia and Skye run in the sun.',
-              'A tiny fairy has a red gem. So much fun!'
+              'Skye is a fast pink pup.',
+              'She runs in the warm sun.',
+              'Sofia pets Skye and gives her a hug!'
             ],
-            q: 'What does the tiny fairy have?', opts: ['A red gem', 'A cold hat'], ans: 0
+            q: 'What does Sofia give Skye?', opts: ['A hug', 'A lemon'], ans: 0
           },
           {
-            id: 's4_2', title: '2. Zuma\'s Fun Tub',
+            id: 's4_2', title: '2. Princess Sofia\'s Red Gem',
             lines: [
-              'Zuma is a fun brown pup.',
-              'Zuma gets wet in a big tub.',
-              'Sofia can pet the wet pup!'
+              'Princess Sofia has a red gem.',
+              'The gem sits on her velvet bed.',
+              'A unicorn hums a sweet song!'
             ],
-            q: 'What does Zuma get wet in?', opts: ['A big tub', 'A red sled'], ans: 0
+            q: 'What color is Sofia\'s gem?', opts: ['Red', 'Black'], ans: 0
           },
           {
-            id: 's4_3', title: '3. Sofia\'s Red Jet',
+            id: 's4_3', title: '3. Bluey\'s Fun Bus',
             lines: [
-              'Sofia has a fast red jet.',
-              'Up, up, up it goes in the sun!',
-              'A fairy waves from a cloud!'
+              'Ten pups jump on Bluey\'s fun bus.',
+              'Beep, beep! Off they go in the sun.',
+              'Everyone has so much fun!'
             ],
-            q: 'What color is Sofia\'s jet?', opts: ['Red', 'Black'], ans: 0
+            q: 'How many pups jump on the bus?', opts: ['Ten pups', 'Two cats'], ans: 0
           }
         ]
       },
       {
-        id: 's5', lbl: 'sh & ch', title: 'Level 5: Digraphs sh & ch',
+        id: 's5', lbl: 'Digraphs sh & ch', title: 'Level 5: Digraphs sh & ch',
         desc: 'Two letters team up to make one sound: /sh/ and /ch/!',
         ph: [
-          { g: 'sh', h: 'wish (/sh/)' },
+          { g: 'sh', h: 'shell (/sh/)' },
           { g: 'ch', h: 'Chase (/ch/)' },
-          { g: 'w', h: 'wand (/w/)' },
-          { g: 'ck', h: 'magic (/k/)' }
+          { g: 'f', h: 'fish (/f/)' },
+          { g: 'w', h: 'wish (/w/)' }
         ],
         words: [
-          { w: 'wish', p: ['w','i','sh'], e: '🌟' },
-          { w: 'ship', p: ['sh','i','p'], e: '⛵' },
+          { w: 'wish', p: ['w','i','sh'], e: '🌠' },
+          { w: 'fish', p: ['f','i','sh'], e: '🐠' },
           { w: 'chat', p: ['ch','a','t'], e: '💬' },
-          { w: 'duck', p: ['d','u','ck'], e: '🦆' }
+          { w: 'ship', p: ['sh','i','p'], e: '⛵' }
         ],
         stories: [
           {
-            id: 's5_1', title: '1. Sofia\'s Fairy Wish',
+            id: 's5_1', title: '1. Sofia\'s Shooting Star Wish',
             lines: [
-              'Sofia makes a wish with a fairy.',
-              'Chase and Marshall chat by the ship.',
-              'A little yellow duck swims past!'
+              'Sofia sees a shiny star flash.',
+              'She makes a big wish for a unicorn.',
+              'Swish! A unicorn lands by the pond!'
             ],
-            q: 'Who does Sofia make a wish with?', opts: ['A fairy', 'A shark'], ans: 0
+            q: 'What does Sofia wish for?', opts: ['A unicorn', 'A frog'], ans: 0
           },
           {
-            id: 's5_2', title: '2. Marshall\'s Shiny Ship',
+            id: 's5_2', title: '2. Zuma\'s Shiny Ship',
             lines: [
-              'Marshall spots a shiny ship.',
-              'Sofia and Chase rush to the dock.',
-              'They see five fish splash!'
+              'Zuma steers his fast rescue ship.',
+              'A little fish splashes by the hull.',
+              'Chase and Zuma chat on the deck!'
             ],
-            q: 'What splashes by the dock?', opts: ['Five fish', 'Ten frogs'], ans: 0
+            q: 'What splashes by the ship?', opts: ['A little fish', 'A big whale'], ans: 0
           },
           {
-            id: 's5_3', title: '3. Lunch with Bluey',
+            id: 's5_3', title: '3. Dora\'s Shell Path',
             lines: [
-              'Sofia and Bluey sit on a bench.',
-              'They chat and munch on fresh chips.',
-              'What a fun lunch in the park!'
+              'Dora walks on a path of pink shells.',
+              'She picks up a shell with a shine.',
+              'Sofia puts it in her treasure chest!'
             ],
-            q: 'Where do Sofia and Bluey sit?', opts: ['On a bench', 'In a ship'], ans: 0
+            q: 'Where does Sofia put the shell?', opts: ['In her treasure chest', 'In a shoe'], ans: 0
           }
         ]
       },
       {
-        id: 's6', lbl: 'Blends', title: 'Level 6: Rainbow Blends',
-        desc: 'Slide two consonant sounds together smoothly: sl, fr, cl, st!',
+        id: 's6', lbl: 'Blends & Bike', title: 'Level 6: Blends & Bike Adventures',
+        desc: 'Slide two consonants together smoothly (sl, fr, cl, st)!',
         ph: [
           { g: 'sl', h: 'slide (/sl/)' },
-          { g: 'fr', h: 'friend (/fr/)' },
-          { g: 'cl', h: 'cloud (/cl/)' },
+          { g: 'fr', h: 'frog (/fr/)' },
+          { g: 'cl', h: 'clap (/cl/)' },
           { g: 'st', h: 'star (/st/)' }
         ],
         words: [
-          { w: 'sled', p: ['sl','e','d'], e: '🛷' },
+          { w: 'star', p: ['st','ar'], e: '⭐' },
           { w: 'frog', p: ['fr','o','g'], e: '🐸' },
           { w: 'clap', p: ['cl','a','p'], e: '👏' },
-          { w: 'star', p: ['st','ar'], e: '⭐' }
+          { w: 'sled', p: ['sl','e','d'], e: '🛷' }
         ],
         stories: [
           {
-            id: 's6_1', title: '1. Everest\'s Fast Sled',
+            id: 's6_1', title: '1. Bluey\'s Park Slide',
             lines: [
-              'Everest has a fast blue sled.',
-              'Sofia and Dora clap under a bright star.',
-              'A green frog hops past the sled!'
+              'Bluey climbs up the tall green slide.',
+              'Whee! She slips down super fast.',
+              'Sofia and Bingo clap and cheer!'
             ],
-            q: 'Whose sled is fast and blue?', opts: ['Everest\'s', 'A bear\'s'], ans: 0
+            q: 'What does Bluey climb up?', opts: ['The tall green slide', 'A brick wall'], ans: 0
           },
           {
-            id: 's6_2', title: '2. Slide at the Playground',
+            id: 's6_2', title: '2. Fairy Starlight',
             lines: [
-              'Sofia climbs up the tall steps.',
-              'She zooms down the slick slide!',
-              'Bluey and Bingo clap for Sofia!'
+              'A fairy wears a dress of spun silk.',
+              'She spots a bright star in the mist.',
+              'The unicorn trots past the brook!'
             ],
-            q: 'What does Sofia zoom down?', opts: ['The slick slide', 'A snowy hill'], ans: 0
+            q: 'What does the fairy spot in the mist?', opts: ['A bright star', 'A big bus'], ans: 0
           },
           {
-            id: 's6_3', title: '3. Starry Fairy Club',
+            id: 's6_3', title: '3. Rocky\'s Green Sled',
             lines: [
-              'Sofia is in the Starry Fairy Club.',
-              'She spots a bright star in the sky.',
-              'Every friend claps and spins!'
+              'Rocky fixes a fast green sled.',
+              'He and Chase glide down the hill.',
+              'What a grand winter trip!'
             ],
-            q: 'What does Sofia spot in the sky?', opts: ['A bright star', 'A big bus'], ans: 0
+            q: 'Who fixes the green sled?', opts: ['Rocky', 'Dora'], ans: 0
           }
         ]
       },
       {
-        id: 's7', lbl: 'Magic e', title: 'Level 7: Magic Silent e (Bike & Princess)',
-        desc: 'Silent e at the end makes the first vowel say its long name!',
+        id: 's7', lbl: 'Long a & i', title: 'Level 7: Long /a/ & Long /i/ (Magic e)',
+        desc: 'Silent e at the end makes a and i say their names (/ay/ and /eye/)!',
         ph: [
+          { g: 'a_e', h: 'cake (/ay/)' },
           { g: 'i_e', h: 'bike (/eye/)' },
-          { g: 'a_e', h: 'cape (/ay/)' },
-          { g: 'o_e', h: 'home (/oh/)' },
-          { g: 'r', h: 'ride (/r/)' }
+          { g: 'ai', h: 'rainbow (/ay/)' },
+          { g: 'igh', h: 'high (/eye/)' }
         ],
         words: [
           { w: 'bike', p: ['b','i_e','k'], e: '🚲' },
+          { w: 'cake', p: ['c','a_e','k'], e: '🎂' },
           { w: 'ride', p: ['r','i_e','d'], e: '🌈' },
-          { w: 'cape', p: ['c','a_e','p'], e: '🦸‍♀️' },
-          { w: 'home', p: ['h','o_e','m'], e: '🏰' }
+          { w: 'line', p: ['l','i_e','n'], e: '🪢' }
         ],
         stories: [
           {
-            id: 's7_1', title: '1. Sofia Rides Her Bike!',
+            id: 's7_1', title: '1. Sofia\'s Rainbow Bike Ride',
             lines: [
-              'Sofia loves to ride her sparkly bike.',
-              'She wears a pink princess cape.',
-              'Bluey waves as Sofia rides past the gate!'
+              'Sofia rides her shiny pink bike.',
+              'She waves at Bluey and Dora by the lake.',
+              'After the ride, they share a sweet cake!'
             ],
-            q: 'What does Sofia love to ride?', opts: ['Her sparkly bike', 'A skateboard'], ans: 0
+            q: 'What does Sofia ride?', opts: ['Her shiny pink bike', 'A yellow train'], ans: 0
           },
           {
-            id: 's7_2', title: '2. Princess Castle Gate',
+            id: 's7_2', title: '2. High on the Zipline!',
             lines: [
-              'Princess Sofia rides to the castle gate.',
-              'A cute puppy waves by the lake.',
-              'They share a sweet grape cake!'
+              'Sofia clips onto the magic zipline.',
+              'She glides high over the fairy trees!',
+              'Unicorns smile and wave below!'
             ],
-            q: 'What cake do they share?', opts: ['A grape cake', 'A mud pie'], ans: 0
+            q: 'Where does Sofia glide on the zipline?', opts: ['High over the fairy trees', 'Under a bridge'], ans: 0
           },
           {
-            id: 's7_3', title: '3. Dora\'s Bike Race',
+            id: 's7_3', title: '3. Skye\'s Sky Kite',
             lines: [
-              'Dora and Sofia ride side by side.',
-              'They smile and wave all the way home.',
-              'Riding bikes is the best time!'
+              'Skye flies a bright rainbow kite.',
+              'The kite rises high in the light breeze.',
+              'Sofia smiles and says, "I can read!"'
             ],
-            q: 'Who rides side by side with Dora?', opts: ['Sofia', 'A turtle'], ans: 0
+            q: 'What does Skye fly in the breeze?', opts: ['A bright rainbow kite', 'A paper plane'], ans: 0
           }
         ]
       },
       {
-        id: 's8', lbl: 'Unicorns & Rainbows', title: 'Level 8: Vowel Teams (ai, ay, ee, oa)',
-        desc: 'Two vowels walking together make a magical long vowel sound!',
+        id: 's8', lbl: 'Long e', title: 'Level 8: Long /e/ Fairy Garden (e_e, ee & ea)',
+        desc: 'Magic e (e_e) and vowel teams (ee, ea) make the bright long /ee/ sound!',
         ph: [
-          { g: 'ai', h: 'rainbow (/ay/)' },
-          { g: 'ay', h: 'play (/ay/)' },
+          { g: 'e_e', h: 'Eve (/ee/)' },
           { g: 'ee', h: 'queen (/ee/)' },
-          { g: 'oa', h: 'float (/oh/)' }
+          { g: 'ea', h: 'treat (/ee/)' },
+          { g: 'tr', h: 'tree (/tr/)' }
         ],
         words: [
-          { w: 'rain', p: ['r','ai','n'], e: '🌧️' },
-          { w: 'play', p: ['pl','ay'], e: '🦄' },
+          { w: 'Pete', p: ['P','e_e','t'], e: '🧚‍♂️' },
           { w: 'queen', p: ['qu','ee','n'], e: '👸' },
-          { w: 'boat', p: ['b','oa','t'], e: '🛶' }
+          { w: 'tree', p: ['tr','ee'], e: '🌳' },
+          { w: 'read', p: ['r','ea','d'], e: '📖' }
         ],
         stories: [
           {
-            id: 's8_1', title: '1. The Rainbow Unicorn Queen!',
+            id: 's8_1', title: '1. Fairy Eve and the Queen',
             lines: [
-              'After the soft rain, a bright rainbow shines.',
-              'Princess Sofia meets a sweet unicorn queen.',
-              'They play and float on a cloud boat!'
+              'Princess Sofia meets Fairy Eve and the sweet queen.',
+              'They sit under a tall green tree.',
+              'A little yellow bee buzzes by these leaves!'
             ],
-            q: 'Who does Princess Sofia meet?', opts: ['A sweet unicorn queen', 'A grumpy troll'], ans: 0
+            q: 'Who does Princess Sofia meet under the tree?', opts: ['Fairy Eve and the queen', 'A grumpy bear'], ans: 0
           },
           {
             id: 's8_2', title: '2. Unicorn Tea Party',
             lines: [
-              'Three unicorns meet under a green tree.',
-              'Princess Sofia brings sweet treats on a tray.',
-              'Fairies and puppies play all day!'
+              'Three unicorns meet in the sunny meadow.',
+              'Sofia brings sweet treats on a green tray.',
+              'They read a storybook together!'
             ],
-            q: 'Where do the three unicorns meet?', opts: ['Under a green tree', 'In a dark cave'], ans: 0
+            q: 'How many unicorns meet in the meadow?', opts: ['Three unicorns', 'Ten bears'], ans: 0
           },
           {
-            id: 's8_3', title: '3. Rainbow Boat Ride',
+            id: 's8_3', title: '3. Bluey\'s Beach Day',
+            lines: [
+              'Bluey and Bingo run down to the sea.',
+              'Sofia sees a seal splash in the waves.',
+              'What a sweet day at the beach!'
+            ],
+            q: 'What splashes in the waves?', opts: ['A seal', 'A purple cow'], ans: 0
+          }
+        ]
+      },
+      {
+        id: 's9', lbl: 'Long o', title: 'Level 9: Long /o/ Rainbow Boat (o_e & oa)',
+        desc: 'Hear the round long /oh/ sound in boat, float, and home!',
+        ph: [
+          { g: 'oa', h: 'boat (/oh/)' },
+          { g: 'o_e', h: 'home (/oh/)' },
+          { g: 'r', h: 'rainbow (/r/)' },
+          { g: 'g', h: 'go (/g/)' }
+        ],
+        words: [
+          { w: 'boat', p: ['b','oa','t'], e: '🛶' },
+          { w: 'float', p: ['fl','oa','t'], e: '☁️' },
+          { w: 'home', p: ['h','o_e','m'], e: '🏰' },
+          { w: 'rose', p: ['r','o_e','s'], e: '🌹' }
+        ],
+        stories: [
+          {
+            id: 's9_1', title: '1. Rainbow Cloud Boat',
             lines: [
               'Sofia and a unicorn sail in a rainbow boat.',
-              'They see a seal and three green turtles.',
-              'What a magical day for Sofia!'
+              'They float past soft pink clouds in the sky.',
+              'A fairy waves a glowing rose!'
             ],
-            q: 'What kind of boat do they sail in?', opts: ['A rainbow boat', 'A paper boat'], ans: 0
+            q: 'What do Sofia and the unicorn sail in?', opts: ['A rainbow boat', 'A tin can'], ans: 0
+          },
+          {
+            id: 's9_2', title: '2. Zuma\'s Rescue Boat',
+            lines: [
+              'Zuma steers his orange Paw Patrol boat.',
+              'Sofia spots a baby goat on a big stone.',
+              'Zuma brings the little goat safely home!'
+            ],
+            q: 'Who does Zuma rescue from the stone?', opts: ['A baby goat', 'A grumpy shark'], ans: 0
+          },
+          {
+            id: 's9_3', title: '3. Dora\'s Rainbow Road',
+            lines: [
+              'Dora and Boots walk down a golden road.',
+              'They spot a green toad by a rose bush.',
+              'Soon they reach Sofia\'s cozy home!'
+            ],
+            q: 'What is by the rose bush?', opts: ['A green toad', 'A snow sled'], ans: 0
+          }
+        ]
+      },
+      {
+        id: 's10', lbl: 'Long u & Unicorns', title: 'Level 10: Long /u/ & Magic Unicorns (u_e & ue)',
+        desc: 'Master the long /u/ sound in unicorn, cute, blue, and flute!',
+        ph: [
+          { g: 'u_e', h: 'unicorn (/you/)' },
+          { g: 'ue', h: 'blue (/oo/)' },
+          { g: 'fl', h: 'flute (/fl/)' },
+          { g: 'c', h: 'cute (/k/)' }
+        ],
+        words: [
+          { w: 'cute', p: ['c','u_e','t'], e: '🦄' },
+          { w: 'flute', p: ['fl','u_e','t'], e: '🎶' },
+          { w: 'blue', p: ['bl','ue'], e: '💙' },
+          { w: 'true', p: ['tr','ue'], e: '🌟' }
+        ],
+        stories: [
+          {
+            id: 's10_1', title: '1. The Cute Blue Unicorn!',
+            lines: [
+              'Sofia meets a cute baby unicorn with a blue mane.',
+              'The unicorn plays a sweet tune on a magic flute.',
+              'All of Sofia\'s wishes come true!'
+            ],
+            q: 'What does the unicorn play?', opts: ['A magic flute', 'A big drum'], ans: 0
+          },
+          {
+            id: 's10_2', title: '2. Bluey\'s True Treasure',
+            lines: [
+              'Bluey and Sofia follow a trail of blue clues.',
+              'Inside a sparkly cube is a shiny crown!',
+              'Bluey and Sofia dance to a happy tune!'
+            ],
+            q: 'What is inside the sparkly cube?', opts: ['A shiny crown', 'An old shoe'], ans: 0
+          },
+          {
+            id: 's10_3', title: '3. Princess Sofia\'s Grand Adventure',
+            lines: [
+              'Unicorns, fairies, Bluey, Dora, and Paw Patrol cheer.',
+              'Sofia can read every short and long vowel!',
+              'Hip, hip, hooray for super reader Sofia!'
+            ],
+            q: 'Who cheers for super reader Sofia?', opts: ['All her favorite friends!', 'Nobody'], ans: 0
           }
         ]
       }
@@ -798,7 +860,7 @@
         toast('🎉 Level Up! Welcome to ' + nextUnit.title + '!');
       } else {
         launchConfetti();
-        toast('🦄🏆 Amazing job, Sofia! You finished every single story in all 8 levels!');
+        toast('🦄🏆 Amazing job, Sofia! You finished every single story in all 10 levels!');
       }
     }
 
@@ -1119,7 +1181,6 @@
       recordedAudioEl.play();
     };
 
-    // Game Tabs & Buttons
     document.getElementById('tabGameSound').onclick = function() {
       st.gameMode = 'sound';
       document.getElementById('gameSoundBox').classList.remove('hidden');
@@ -1137,7 +1198,6 @@
     document.getElementById('btnPlayMysterySound').onclick = function() { saySound(st.targetSound); };
     document.getElementById('btnMatchHint').onclick = function() { if (st.targetWord) speakNow(st.targetWord.w, 0.85); };
 
-    // Blending & Story Audio Controls
     document.getElementById('btnSoundOut').onclick = function() {
       var w = UNITS[st.u].words[st.w];
       w.p.forEach(function(part, i) { setTimeout(function() { saySound(part, document.getElementById('bt_' + i)); }, i * 650); });
@@ -1155,7 +1215,6 @@
       }
     };
 
-    // Sticker Modal
     document.getElementById('btnStickers').onclick = function() {
       var grid = document.getElementById('stickerGrid');
       grid.innerHTML = '';
@@ -1175,7 +1234,6 @@
       document.getElementById('stickerModal').classList.add('hidden');
     };
 
-    // Report Modal
     document.getElementById('btnReport').onclick = function() {
       document.getElementById('modalStarCount').textContent = st.stars;
       document.getElementById('reportDate').textContent = new Date().toLocaleDateString();
