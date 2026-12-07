@@ -164,10 +164,28 @@
       <div id="storySentences" class="space-y-3 my-4"></div>
 
       <div class="no-print mt-5 pt-4 border-t-2 border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4">
-          <h4 class="text-base font-black text-teal-950 mb-1">🎙️ Read Aloud Star</h4>
-          <p class="text-xs sm:text-sm font-bold text-teal-800 mb-3">Read this story out loud with a grown-up, then tap below!</p>
-          <button id="btnCompleteStory" type="button" class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-black shadow-sm">⭐ I Read This Story!</button>
+        <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4 space-y-3">
+          <div>
+            <h4 class="text-base font-black text-teal-950 mb-1">🎙️ Record &amp; Read Aloud</h4>
+            <p class="text-xs sm:text-sm font-bold text-teal-800">Record yourself reading Sofia's story, listen back, and get gentle cheer!</p>
+          </div>
+          <!-- Voice Recorder & Playback Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnRecordStory" type="button" class="px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-black shadow-sm transition">
+              🎙️ Record My Voice
+            </button>
+            <button id="btnPlayRecording" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-black shadow-sm transition">
+              ▶️ Listen to Me!
+            </button>
+            <button id="btnCompleteStory" type="button" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-black shadow-sm transition">
+              ⭐ I Read This Story!
+            </button>
+          </div>
+          <!-- Gentle Encouraging Feedback Card -->
+          <div id="voiceFeedbackBox" class="hidden bg-white border-2 border-teal-300 rounded-2xl p-3 space-y-2">
+            <p id="voiceFeedbackText" class="text-xs sm:text-sm font-extrabold text-teal-950"></p>
+            <div id="voicePracticeBtns" class="flex flex-wrap gap-1.5"></div>
+          </div>
         </div>
         <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
           <h4 class="text-base font-black text-indigo-950 mb-1">💡 Quick Check</h4>
@@ -939,6 +957,7 @@
         b.innerHTML = '<span class="truncate">' + sr.title + '</span><span>' + (isRead ? '⭐' : '📖') + '</span>';
         b.onclick = function() {
           st.s = idx;
+          resetRecorderUI();
           render();
         };
         stTabs.appendChild(b);
@@ -988,6 +1007,7 @@
 
     function advanceStory() {
       var unit = UNITS[st.u];
+      resetRecorderUI();
       if (st.s < unit.stories.length - 1) {
         st.s++;
         render();
@@ -1003,6 +1023,187 @@
         toast('🏆 Sofia finished all 24 stories! Amazing reading!');
       }
     }
+
+    // Voice Recorder + Gentle On-Device Reading Cheer
+    var recState = {
+      isRecording: false,
+      mediaRecorder: null,
+      chunks: [],
+      audioUrl: null,
+      audioEl: null,
+      recognition: null,
+      transcript: ''
+    };
+
+    function resetRecorderUI() {
+      if (recState.isRecording) stopStoryRecording();
+      if (recState.audioEl) {
+        recState.audioEl.pause();
+        recState.audioEl = null;
+      }
+      if (recState.audioUrl) {
+        URL.revokeObjectURL(recState.audioUrl);
+        recState.audioUrl = null;
+      }
+      recState.transcript = '';
+      var btnRec = document.getElementById('btnRecordStory');
+      var btnPlay = document.getElementById('btnPlayRecording');
+      var fbBox = document.getElementById('voiceFeedbackBox');
+      if (btnRec) {
+        btnRec.textContent = '🎙️ Record My Voice';
+        btnRec.className = 'px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-black shadow-sm transition';
+      }
+      if (btnPlay) btnPlay.classList.add('hidden');
+      if (fbBox) fbBox.classList.add('hidden');
+    }
+
+    function buildGentleFeedback(heardText, storyLines) {
+      var targetWords = storyLines.join(' ').toLowerCase().replace(/[^a-z\s']/g, '').split(/\s+/).filter(Boolean);
+      var uniqueTargets = [];
+      targetWords.forEach(function(w) {
+        if (uniqueTargets.indexOf(w) === -1) uniqueTargets.push(w);
+      });
+
+      var fbBox = document.getElementById('voiceFeedbackBox');
+      var fbText = document.getElementById('voiceFeedbackText');
+      var btnRow = document.getElementById('voicePracticeBtns');
+      btnRow.innerHTML = '';
+      fbBox.classList.remove('hidden');
+
+      var cleanedHeard = (heardText || '').toLowerCase().replace(/[^a-z\s']/g, '').trim();
+      if (!cleanedHeard) {
+        var msg = '🌟 Wonderful effort reading out loud, Sofia! Tap "Listen to Me!" to hear your awesome voice!';
+        fbText.textContent = msg;
+        speakNow('Wonderful effort reading out loud, Sofia! Tap Listen to Me to hear your voice!', 0.96, 1.05);
+        return;
+      }
+
+      var heardWords = cleanedHeard.split(/\s+/);
+      var matched = [];
+      var missed = [];
+      uniqueTargets.forEach(function(w) {
+        if (heardWords.indexOf(w) > -1) matched.push(w);
+        else if (w.length >= 3) missed.push(w);
+      });
+
+      var praiseMsg = '';
+      if (matched.length >= Math.max(2, Math.floor(uniqueTargets.length * 0.65))) {
+        var sample = matched.slice(0, 3).map(function(w){ return '"' + w + '"'; }).join(', ');
+        praiseMsg = '🦄 Superstar reading, Sofia! You read ' + sample + ' so clearly!';
+      } else if (matched.length > 0) {
+        praiseMsg = '🌈 Great job sounding out "' + matched[0] + '"! You are growing stronger every day!';
+      } else {
+        praiseMsg = '💖 Way to go using your reading voice, Sofia! Listen to your recording or tap any word below to practice together!';
+      }
+
+      if (missed.length > 0) {
+        var practiceList = missed.slice(0, 3);
+        praiseMsg += ' Want to hear a helper clue for:';
+        practiceList.forEach(function(pw) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-3 py-1 rounded-xl bg-teal-100 hover:bg-teal-200 text-teal-950 text-xs font-black transition';
+          b.textContent = '🔊 ' + pw;
+          b.onclick = function() { speakNow(pw, 0.85); };
+          btnRow.appendChild(b);
+        });
+      }
+
+      fbText.textContent = praiseMsg;
+      speakNow(praiseMsg.replace(/[🦄🌈💖🌟🔊]/g, ''), 0.96, 1.05);
+    }
+
+    function stopStoryRecording() {
+      recState.isRecording = false;
+      var btnRec = document.getElementById('btnRecordStory');
+      btnRec.textContent = '🎙️ Record Again';
+      btnRec.className = 'px-4 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-black shadow-sm transition';
+
+      if (recState.mediaRecorder && recState.mediaRecorder.state !== 'inactive') {
+        recState.mediaRecorder.stop();
+      }
+      if (recState.recognition) {
+        try { recState.recognition.stop(); } catch (e) {}
+      }
+    }
+
+    document.getElementById('btnRecordStory').onclick = function() {
+      if (recState.isRecording) {
+        stopStoryRecording();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        toast('Microphone recording is not supported in this browser.');
+        return;
+      }
+
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+        recState.isRecording = true;
+        recState.chunks = [];
+        recState.transcript = '';
+        if (recState.audioUrl) {
+          URL.revokeObjectURL(recState.audioUrl);
+          recState.audioUrl = null;
+        }
+        document.getElementById('btnPlayRecording').classList.add('hidden');
+        document.getElementById('voiceFeedbackBox').classList.add('hidden');
+
+        var btnRec = document.getElementById('btnRecordStory');
+        btnRec.textContent = '⏹️ Stop Recording';
+        btnRec.className = 'px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-black shadow-sm animate-pulse';
+
+        var mr = new MediaRecorder(stream);
+        recState.mediaRecorder = mr;
+        mr.ondataavailable = function(e) {
+          if (e.data && e.data.size > 0) recState.chunks.push(e.data);
+        };
+        mr.onstop = function() {
+          stream.getTracks().forEach(function(t) { t.stop(); });
+          var blob = new Blob(recState.chunks, { type: mr.mimeType || 'audio/webm' });
+          recState.audioUrl = URL.createObjectURL(blob);
+          document.getElementById('btnPlayRecording').classList.remove('hidden');
+
+          var story = UNITS[st.u].stories[st.s];
+          buildGentleFeedback(recState.transcript, story.lines);
+        };
+        mr.start();
+
+        // Start optional on-device SpeechRecognition for gentle word-aware praise
+        var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            var sr = new SpeechRec();
+            sr.lang = 'en-US';
+            sr.continuous = true;
+            sr.interimResults = true;
+            sr.onresult = function(ev) {
+              var full = '';
+              for (var i = 0; i < ev.results.length; i++) {
+                full += ev.results[i][0].transcript + ' ';
+              }
+              recState.transcript = full;
+            };
+            sr.onerror = function() {};
+            sr.start();
+            recState.recognition = sr;
+          } catch (e) {}
+        }
+
+        toast('🎙️ Listening! Read Sofia\'s story out loud, then tap Stop!');
+      }).catch(function() {
+        toast('Please allow microphone access in your browser to record Sofia\'s voice!');
+      });
+    };
+
+    document.getElementById('btnPlayRecording').onclick = function() {
+      if (!recState.audioUrl) return;
+      if (recState.audioEl) {
+        recState.audioEl.pause();
+      }
+      recState.audioEl = new Audio(recState.audioUrl);
+      recState.audioEl.play();
+      toast('▶️ Playing Sofia\'s recording!');
+    };
 
     // Audio & Story Controls
     document.getElementById('btnSoundOut').onclick = function() {
